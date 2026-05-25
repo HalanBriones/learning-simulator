@@ -7,7 +7,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const openai = new OpenAI({
+  apiKey: process.env.MY_OPENAI_KEY,
+});
+
 let historialSesion = [];
 
 app.post('/api/iniciar', async (req, res) => {
