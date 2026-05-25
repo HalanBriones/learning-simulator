@@ -1,12 +1,13 @@
 import express from 'express';
 import cors from 'cors';
-import { chat } from '@replit/ai';
+import OpenAI from 'openai';
 import { SYSTEM_PROMPT } from './prompt.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 let historialSesion = [];
 
 app.post('/api/iniciar', async (req, res) => {
@@ -24,18 +25,13 @@ app.post('/api/iniciar', async (req, res) => {
   ];
 
   try {
-    const resultado = await chat({
-      model: 'chat-bison',
+    const respuesta = await openai.chat.completions.create({
+      model: 'gpt-4o-mini',
       messages: historialSesion,
       temperature: 0.1,
     });
 
-    if (!resultado.ok) {
-      console.error('Error de IA:', resultado.error);
-      return res.status(500).json({ error: resultado.error });
-    }
-
-    const textoRespuesta = resultado.value.message.content;
+    const textoRespuesta = respuesta.choices[0].message.content;
     historialSesion.push({ role: 'assistant', content: textoRespuesta });
     res.json(JSON.parse(textoRespuesta));
 
@@ -60,18 +56,13 @@ app.post('/api/accion', async (req, res) => {
   });
 
   try {
-    const resultado = await chat({
-      model: 'chat-bison',
+    const respuesta = await openai.chat.completions.create({
+      model: 'gpt-4o-mini',
       messages: historialSesion,
       temperature: 0.1,
     });
 
-    if (!resultado.ok) {
-      console.error('Error de IA:', resultado.error);
-      return res.status(500).json({ error: resultado.error });
-    }
-
-    const textoRespuesta = resultado.value.message.content;
+    const textoRespuesta = respuesta.choices[0].message.content;
     historialSesion.push({ role: 'assistant', content: textoRespuesta });
     res.json(JSON.parse(textoRespuesta));
 
