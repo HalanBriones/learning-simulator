@@ -1,14 +1,16 @@
 import express from 'express';
 import cors from 'cors';
-import OpenAI from 'openai';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 import { SYSTEM_PROMPT } from './prompt.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-const openai = new OpenAI({
-  apiKey: process.env.MY_OPENAI_KEY,
+const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
+const modelo = genAI.getGenerativeModel({
+  model: 'gemini-1.5-flash',
+  generationConfig: { responseMimeType: 'application/json' }
 });
 
 let historialSesion = [];
@@ -20,22 +22,17 @@ app.post('/api/iniciar', async (req, res) => {
     return res.status(400).json({ error: 'Falta el campo "contenidoCurso"' });
   }
 
-  console.log('--- Iniciando nueva simulación ---');
+  console.log('--- Iniciando nueva simulación con Gemini ---');
 
   historialSesion = [
-    { role: 'system', content: SYSTEM_PROMPT },
-    { role: 'user', content: `Este es el material de estudio para basar la simulación: "${contenidoCurso}". Genera el escenario de práctica inicial.` }
+    { role: 'user', parts: [{ text: SYSTEM_PROMPT + '\n\nEste es el material de estudio para basar la simulación: "' + contenidoCurso + '". Genera el escenario de práctica inicial.' }] }
   ];
 
   try {
-    const respuesta = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      messages: historialSesion,
-      temperature: 0.1,
-    });
+    const resultado = await modelo.generateContent({ contents: historialSesion });
+    const textoRespuesta = resultado.response.text();
 
-    const textoRespuesta = respuesta.choices[0].message.content;
-    historialSesion.push({ role: 'assistant', content: textoRespuesta });
+    historialSesion.push({ role: 'model', parts: [{ text: textoRespuesta }] });
     res.json(JSON.parse(textoRespuesta));
 
   } catch (error) {
@@ -51,22 +48,18 @@ app.post('/api/accion', async (req, res) => {
     return res.status(400).json({ error: 'Falta el campo "accionUsuario"' });
   }
 
-  console.log(`--- Procesando acción técnica: "${accionUsuario}" ---`);
+  console.log(`--- Procesando acción: "${accionUsuario}" ---`);
 
   historialSesion.push({
     role: 'user',
-    content: `El usuario ejecuta la siguiente acción: "${accionUsuario}". Calcula el impacto físico o lógico, actualiza las variables, el diagrama Mermaid y define la nueva situación.`
+    parts: [{ text: `El usuario ejecuta la siguiente acción: "${accionUsuario}". Calcula el impacto físico o lógico, actualiza las variables, el diagrama Mermaid y define la nueva situación.` }]
   });
 
   try {
-    const respuesta = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      messages: historialSesion,
-      temperature: 0.1,
-    });
+    const resultado = await modelo.generateContent({ contents: historialSesion });
+    const textoRespuesta = resultado.response.text();
 
-    const textoRespuesta = respuesta.choices[0].message.content;
-    historialSesion.push({ role: 'assistant', content: textoRespuesta });
+    historialSesion.push({ role: 'model', parts: [{ text: textoRespuesta }] });
     res.json(JSON.parse(textoRespuesta));
 
   } catch (error) {
