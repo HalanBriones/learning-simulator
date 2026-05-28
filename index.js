@@ -8,7 +8,7 @@ app.use(cors());
 app.use(express.json());
 
 // Inicializamos la IA usando la clave segura del candado de Replit
-const ai = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
+const ai = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 // Configuramos Gemini 1.5 Flash (el modelo gratuito, rápido y optimizado para JSON)
 const modelo = ai.getGenerativeModel({ 
