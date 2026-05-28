@@ -1,22 +1,13 @@
 import express from 'express';
 import cors from 'cors';
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 import { SYSTEM_PROMPT } from './prompt.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Inicializamos la IA usando la clave segura del candado de Replit
-const ai = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-
-// Configuramos Gemini 1.5 Flash (el modelo gratuito, rápido y optimizado para JSON)
-const modelo = ai.getGenerativeModel({ 
-  model: "gemini-1.5-flash",
-  generationConfig: { 
-    responseMimeType: "application/json" // Esto obliga a Google a responder estrictamente un objeto JSON
-  }
-});
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 let historialSesion = [];
 
@@ -30,22 +21,22 @@ app.post('/api/iniciar', async (req, res) => {
     return res.status(400).json({ error: 'Falta el campo "contenidoCurso"' });
   }
 
-  console.log('--- Iniciando nueva simulación con Gemini Gratis ---');
+  console.log('--- Iniciando nueva simulación con Gemini ---');
 
-  // Estructura de chat requerida por el SDK de Google
   historialSesion = [
     { role: 'user', parts: [{ text: SYSTEM_PROMPT }] },
     { role: 'user', parts: [{ text: `Este es el material de estudio para basar la simulación: "${contenidoCurso}". Genera el escenario de práctica inicial.` }] }
   ];
 
   try {
-    const resultado = await modelo.generateContent({ contents: historialSesion });
-    const textoRespuesta = resultado.response.text();
+    const resultado = await ai.models.generateContent({
+      model: 'gemini-1.5-flash',
+      contents: historialSesion,
+      config: { responseMimeType: 'application/json' }
+    });
 
-    // Guardamos la respuesta en la memoria del servidor
+    const textoRespuesta = resultado.text;
     historialSesion.push({ role: 'model', parts: [{ text: textoRespuesta }] });
-
-    // Devolvemos el JSON parseado de forma limpia al frontend
     res.json(JSON.parse(textoRespuesta));
 
   } catch (error) {
@@ -66,15 +57,19 @@ app.post('/api/accion', async (req, res) => {
 
   console.log(`--- Procesando acción técnica: "${accionUsuario}" ---`);
 
-  historialSesion.push({ 
-    role: 'user', 
-    parts: [{ text: `El usuario ejecuta la siguiente acción: "${accionUsuario}". Calcula el impacto físico o lógico, actualiza las variables, el diagrama Mermaid y define la nueva situación.` }] 
+  historialSesion.push({
+    role: 'user',
+    parts: [{ text: `El usuario ejecuta la siguiente acción: "${accionUsuario}". Calcula el impacto físico o lógico, actualiza las variables, el diagrama Mermaid y define la nueva situación.` }]
   });
 
   try {
-    const resultado = await modelo.generateContent({ contents: historialSesion });
-    const textoRespuesta = resultado.response.text();
+    const resultado = await ai.models.generateContent({
+      model: 'gemini-1.5-flash',
+      contents: historialSesion,
+      config: { responseMimeType: 'application/json' }
+    });
 
+    const textoRespuesta = resultado.text;
     historialSesion.push({ role: 'model', parts: [{ text: textoRespuesta }] });
     res.json(JSON.parse(textoRespuesta));
 
@@ -86,5 +81,5 @@ app.post('/api/accion', async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`🚀 Motor de simulación corriendo GRATIS en el puerto ${PORT}`);
+  console.log(`🚀 Motor de simulación corriendo en el puerto ${PORT}`);
 });
