@@ -72,7 +72,13 @@ app.post('/api/accion', async (req, res) => {
   }
 });
 
+app.get('/debug/key', (req, res) => {
+  const key = process.env.MY_OPENAI_KEY || '';
+  res.json({ prefix: key.substring(0, 10), length: key.length, startsWithSk: key.startsWith('sk-') });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor en marcha en el puerto ${PORT}`);
+  console.log(`MY_OPENAI_KEY prefix: ${(process.env.MY_OPENAI_KEY || '').substring(0, 10)}`);
 });
