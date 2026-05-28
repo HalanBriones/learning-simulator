@@ -30,7 +30,7 @@ app.post('/api/iniciar', async (req, res) => {
 
   try {
     const resultado = await ai.models.generateContent({
-      model: 'gemini-1.5-flash',
+      model: 'gemini-2.0-flash',
       contents: historialSesion,
       config: { responseMimeType: 'application/json' }
     });
@@ -64,7 +64,7 @@ app.post('/api/accion', async (req, res) => {
 
   try {
     const resultado = await ai.models.generateContent({
-      model: 'gemini-1.5-flash',
+      model: 'gemini-2.0-flash',
       contents: historialSesion,
       config: { responseMimeType: 'application/json' }
     });
