@@ -81,5 +81,7 @@ app.post('/api/accion', async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
+  const k = process.env.GEMINI_API_KEY || '';
   console.log(`🚀 Motor de simulación corriendo en el puerto ${PORT}`);
+  console.log(`GEMINI_API_KEY → prefix: "${k.substring(0, 10)}" | length: ${k.length}`);
 });
