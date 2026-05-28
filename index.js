@@ -8,7 +8,7 @@ app.use(cors());
 app.use(express.json());
 
 // Inicialización corregida usando la clase estándar de Google
-const ai = new GoogleGenerativeAI(process.env.GEMINI_API_KEY); // CORREGIDO: Se pasa la clave directamente sin objeto envoltorio
+const ai = new GoogleGenerativeAI(process.env.MI_LLAVE_GOOGLE); // CORREGIDO: Se pasa la clave directamente sin objeto envoltorio
 const modelo = ai.getGenerativeModel({
   model: "gemini-1.5-flash",
   generationConfig: { responseMimeType: "application/json" }, // Forzamos formato JSON
