@@ -1,0 +1,1 @@
+- [Google AI Studio AQ keys](google-aq-keys.md) — AQ. prefix keys from AI Studio are session tokens; server apps need AIzaSy... keys from Google Cloud Console.
