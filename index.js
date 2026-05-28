@@ -1,15 +1,28 @@
 import express from 'express';
 import cors from 'cors';
-import OpenAI from 'openai';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 import { SYSTEM_PROMPT } from './prompt.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-const openai = new OpenAI({ apiKey: process.env.SIMULATION_AI_KEY });
+// Inicializamos la IA usando la clave segura del candado de Replit
+const ai = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
+
+// Configuramos Gemini 1.5 Flash (el modelo gratuito, rápido y optimizado para JSON)
+const modelo = ai.getGenerativeModel({ 
+  model: "gemini-1.5-flash",
+  generationConfig: { 
+    responseMimeType: "application/json" // Esto obliga a Google a responder estrictamente un objeto JSON
+  }
+});
+
 let historialSesion = [];
 
+/**
+ * ENDPOINT: /api/iniciar
+ */
 app.post('/api/iniciar', async (req, res) => {
   const { contenidoCurso } = req.body;
 
@@ -17,30 +30,33 @@ app.post('/api/iniciar', async (req, res) => {
     return res.status(400).json({ error: 'Falta el campo "contenidoCurso"' });
   }
 
-  console.log('--- Iniciando nueva simulación ---');
+  console.log('--- Iniciando nueva simulación con Gemini Gratis ---');
 
+  // Estructura de chat requerida por el SDK de Google
   historialSesion = [
-    { role: 'system', content: SYSTEM_PROMPT },
-    { role: 'user', content: `Este es el material de estudio para basar la simulación: "${contenidoCurso}". Genera el escenario de práctica inicial.` }
+    { role: 'user', parts: [{ text: SYSTEM_PROMPT }] },
+    { role: 'user', parts: [{ text: `Este es el material de estudio para basar la simulación: "${contenidoCurso}". Genera el escenario de práctica inicial.` }] }
   ];
 
   try {
-    const respuesta = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      messages: historialSesion,
-      temperature: 0.1,
-    });
+    const resultado = await modelo.generateContent({ contents: historialSesion });
+    const textoRespuesta = resultado.response.text();
 
-    const textoRespuesta = respuesta.choices[0].message.content;
-    historialSesion.push({ role: 'assistant', content: textoRespuesta });
+    // Guardamos la respuesta en la memoria del servidor
+    historialSesion.push({ role: 'model', parts: [{ text: textoRespuesta }] });
+
+    // Devolvemos el JSON parseado de forma limpia al frontend
     res.json(JSON.parse(textoRespuesta));
 
   } catch (error) {
-    console.error('Error en /api/iniciar:', error.message);
-    res.status(500).json({ error: 'Error interno en el motor de IA.' });
+    console.error('Error en /api/iniciar:', error);
+    res.status(500).json({ error: 'Error interno en el motor de Gemini.' });
   }
 });
 
+/**
+ * ENDPOINT: /api/accion
+ */
 app.post('/api/accion', async (req, res) => {
   const { accionUsuario } = req.body;
 
@@ -48,37 +64,27 @@ app.post('/api/accion', async (req, res) => {
     return res.status(400).json({ error: 'Falta el campo "accionUsuario"' });
   }
 
-  console.log(`--- Procesando acción: "${accionUsuario}" ---`);
+  console.log(`--- Procesando acción técnica: "${accionUsuario}" ---`);
 
-  historialSesion.push({
-    role: 'user',
-    content: `El usuario ejecuta la siguiente acción: "${accionUsuario}". Calcula el impacto físico o lógico, actualiza las variables, el diagrama Mermaid y define la nueva situación.`
+  historialSesion.push({ 
+    role: 'user', 
+    parts: [{ text: `El usuario ejecuta la siguiente acción: "${accionUsuario}". Calcula el impacto físico o lógico, actualiza las variables, el diagrama Mermaid y define la nueva situación.` }] 
   });
 
   try {
-    const respuesta = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      messages: historialSesion,
-      temperature: 0.1,
-    });
+    const resultado = await modelo.generateContent({ contents: historialSesion });
+    const textoRespuesta = resultado.response.text();
 
-    const textoRespuesta = respuesta.choices[0].message.content;
-    historialSesion.push({ role: 'assistant', content: textoRespuesta });
+    historialSesion.push({ role: 'model', parts: [{ text: textoRespuesta }] });
     res.json(JSON.parse(textoRespuesta));
 
   } catch (error) {
-    console.error('Error en /api/accion:', error.message);
-    res.status(500).json({ error: 'Error al procesar la acción del usuario.' });
+    console.error('Error en /api/accion:', error);
+    res.status(500).json({ error: 'Error al procesar la acción en Gemini.' });
   }
-});
-
-app.get('/debug/key', (req, res) => {
-  const key = process.env.SIMULATION_AI_KEY || '';
-  res.json({ prefix: key.substring(0, 10), length: key.length, startsWithSk: key.startsWith('sk-') });
 });
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Servidor en marcha en el puerto ${PORT}`);
-  console.log(`SIMULATION_AI_KEY prefix: ${(process.env.SIMULATION_AI_KEY || '').substring(0, 10)}`);
+  console.log(`🚀 Motor de simulación corriendo GRATIS en el puerto ${PORT}`);
 });
