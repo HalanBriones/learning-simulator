@@ -7,7 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const openai = new OpenAI({ apiKey: process.env.MY_OPENAI_KEY });
+const openai = new OpenAI({ apiKey: process.env.SIMULATION_AI_KEY });
 let historialSesion = [];
 
 app.post('/api/iniciar', async (req, res) => {
@@ -73,12 +73,12 @@ app.post('/api/accion', async (req, res) => {
 });
 
 app.get('/debug/key', (req, res) => {
-  const key = process.env.MY_OPENAI_KEY || '';
+  const key = process.env.SIMULATION_AI_KEY || '';
   res.json({ prefix: key.substring(0, 10), length: key.length, startsWithSk: key.startsWith('sk-') });
 });
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor en marcha en el puerto ${PORT}`);
-  console.log(`MY_OPENAI_KEY prefix: ${(process.env.MY_OPENAI_KEY || '').substring(0, 10)}`);
+  console.log(`SIMULATION_AI_KEY prefix: ${(process.env.SIMULATION_AI_KEY || '').substring(0, 10)}`);
 });
