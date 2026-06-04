@@ -1,81 +1,107 @@
 import express from "express";
 import cors from "cors";
-import { GoogleGenerativeAI } from "@google/generative-ai"; // CORREGIDO: Nombre exacto de la clase del SDK
+import Groq from "groq-sdk"; // Import the official Groq SDK
 import { SYSTEM_PROMPT } from "./prompt.js";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Inicialización corregida usando la clase estándar de Google
-const ai = new GoogleGenerativeAI(process.env.MI_LLAVE_GOOGLE); // CORREGIDO: Se pasa la clave directamente sin objeto envoltorio
-const modelo = ai.getGenerativeModel({
-  model: "gemini-2.0-flash",
-  generationConfig: { responseMimeType: "application/json" }, // Forzamos formato JSON
-});
+// Initialize Groq using your secure Replit Secret environment variable
+const groq = new Groq({ apiKey: process.env.MY_GROQ_KEY });
 
-let historialSesion = [];
+// Array to store the ongoing session messages (conversational state)
+let sessionHistory = [];
 
+/**
+ * ENDPOINT: POST /api/iniciar
+ * Purpose: Initializes a brand new simulation scenario based on a technical training text.
+ */
 app.post("/api/iniciar", async (req, res) => {
   const { contenidoCurso } = req.body;
-  if (!contenidoCurso)
-    return res.status(400).json({ error: 'Falta "contenidoCurso"' });
+  if (!contenidoCurso) {
+    return res
+      .status(400)
+      .json({ error: 'Missing required field "contenidoCurso"' });
+  }
 
-  console.log("--- Iniciando nueva simulación ---");
-  historialSesion = [
-    { role: "user", parts: [{ text: SYSTEM_PROMPT }] },
+  console.log("--- Initializing new simulation with Groq (Free Tier) ---");
+
+  // Set up the initial chat payload following the ChatCompletion structure
+  sessionHistory = [
+    { role: "system", content: SYSTEM_PROMPT },
     {
       role: "user",
-      parts: [
-        {
-          text: `Este es el material de estudio para basar la simulación: "${contenidoCurso}". Genera el escenario de práctica inicial.`,
-        },
-      ],
+      content: `Here is the reference study material for this simulation: "${contenidoCurso}". Generate the initial practical troubleshooting scenario.`,
     },
   ];
 
   try {
-    const resultado = await modelo.generateContent({
-      contents: historialSesion,
+    // Request a structured response from Llama 3
+    const response = await groq.chat.completions.create({
+      messages: sessionHistory,
+      model: "llama-3.3-70b-versatile",
+      temperature: 0.1, // Kept low for consistent JSON output adhering to constraints
+      response_format: { type: "json_object" }, // Enforces a strict JSON object structure
     });
-    const textoRespuesta = resultado.response.text();
-    historialSesion.push({ role: "model", parts: [{ text: textoRespuesta }] });
-    res.json(JSON.parse(textoRespuesta));
+
+    const replyText = response.choices[0].message.content;
+
+    // Save the assistant's response to keep context fluid for future turns
+    sessionHistory.push({ role: "assistant", content: replyText });
+
+    // Parse the raw text into a valid JSON object and return it to the frontend
+    res.json(JSON.parse(replyText));
   } catch (error) {
-    console.error("Error en /api/iniciar:", error);
-    res.status(500).json({ error: "Error en el motor de IA." });
+    console.error("Error encountered in /api/iniciar:", error);
+    res
+      .status(500)
+      .json({ error: "Internal AI Engine error while initializing." });
   }
 });
 
+/**
+ * ENDPOINT: POST /api/accion
+ * Purpose: Processes a user-submitted action, computes logical consequences, and updates variables.
+ */
 app.post("/api/accion", async (req, res) => {
   const { accionUsuario } = req.body;
-  if (!accionUsuario)
-    return res.status(400).json({ error: 'Falta "accionUsuario"' });
+  if (!accionUsuario) {
+    return res
+      .status(400)
+      .json({ error: 'Missing required field "accionUsuario"' });
+  }
 
-  console.log(`--- Procesando acción técnica: "${accionUsuario}" ---`);
-  historialSesion.push({
+  console.log(`--- Processing technical action: "${accionUsuario}" ---`);
+
+  // Feed the user's interactive step into the running context history
+  sessionHistory.push({
     role: "user",
-    parts: [
-      {
-        text: `El usuario ejecuta la siguiente acción: "${accionUsuario}". Calcula el impacto, actualiza las variables, el diagrama Mermaid y define la nueva situación.`,
-      },
-    ],
+    content: `The user executes the following action: "${accionUsuario}". Calculate physical/logical impact, update state variables, rewrite the Mermaid diagram, and output the updated state.`,
   });
 
   try {
-    const resultado = await modelo.generateContent({
-      contents: historialSesion,
+    const response = await groq.chat.completions.create({
+      messages: sessionHistory,
+      model: "llama-3.3-70b-versatile",
+      temperature: 0.1,
+      response_format: { type: "json_object" },
     });
-    const textoRespuesta = resultado.response.text();
-    historialSesion.push({ role: "model", parts: [{ text: textoRespuesta }] });
-    res.json(JSON.parse(textoRespuesta));
+
+    const replyText = response.choices[0].message.content;
+
+    sessionHistory.push({ role: "assistant", content: replyText });
+    res.json(JSON.parse(replyText));
   } catch (error) {
-    console.error("Error en /api/accion:", error);
-    res.status(500).json({ error: "Error al procesar la acción." });
+    console.error("Error encountered in /api/accion:", error);
+    res.status(500).json({
+      error: "Internal AI Engine error while processing user action.",
+    });
   }
 });
 
+// Configure and start up the server
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`🚀 Motor Express activo y listo en el puerto ${PORT}`);
+  console.log(`🚀 Simulation Engine server running on port ${PORT} using Groq`);
 });
