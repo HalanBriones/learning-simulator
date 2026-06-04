@@ -108,7 +108,7 @@ app.post("/api/accion", async (req, res) => {
 });
 
 // Configure and start up the server
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`🚀 Simulation Engine server running on port ${PORT} using Groq`);
 });
