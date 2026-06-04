@@ -5,6 +5,7 @@
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   --status-normal: #10b981;
+  --status-warning: #f59e0b;
   --status-critical: #ef4444;
 }
 
@@ -113,8 +114,9 @@ h2 {
 }
 
 /* Status colors */
-.progress-bar-fill.normal { background-color: var(--status-normal); }
-.progress-bar-fill.critico, .progress-bar-fill.danger { background-color: var(--status-critical); }
+.progress-bar-fill.normal   { background-color: var(--status-normal); }
+.progress-bar-fill.warning  { background-color: var(--status-warning); }
+.progress-bar-fill.critical { background-color: var(--status-critical); }
 
 /* Action Interface */
 .action-zone {
