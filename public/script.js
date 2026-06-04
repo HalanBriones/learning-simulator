@@ -55,8 +55,7 @@ async function submitAction(actionText) {
 async function updateDashboard(data) {
   // Update texts
   document.getElementById("phase-title").innerText = data.fase_actual;
-  document.getElementById("narrative-text").innerText =
-    data.narrativa.situacion;
+  document.getElementById("narrative-text").innerText = data.narrativa.situacion;
 
   // Render Visual Telemetry Metrics (Gauges)
   const gaugesContainer = document.getElementById("gauges-container");
@@ -82,7 +81,7 @@ async function updateDashboard(data) {
   actionsContainer.innerHTML = ""; // Clean old choices
 
   if (data.simulacion_terminada) {
-    actionsContainer.innerHTML = `<div style="grid-column: span 2; text-align:center; color: var(--status-normal); font-weight:bold;">Simulation Complete! Refresh to start a new loop.</div>`;
+    actionsContainer.innerHTML = `<div style="grid-column: span 2; text-align:center; color: var(--status-normal); font-                  weight:bold;">Simulation Complete! Refresh to start a new loop.</div>`;
   } else {
     data.opciones_accion.forEach((option) => {
       const btn = document.createElement("button");
@@ -93,14 +92,32 @@ async function updateDashboard(data) {
     });
   }
 
-  // Render the structural Mermaid.js text configuration into a graphical flowchart
+  // === FIXED MERMAID RENDERING SECTION ===
   const diagramContainer = document.getElementById("mermaid-diagram");
   diagramContainer.removeAttribute("data-processed"); // Forces Mermaid reset
-  diagramContainer.innerHTML = data.diagrama_flujo;
 
+  // 1. Sanitize the AI's Mermaid raw string configuration
+  let rawDiagram = data.diagrama_flujo;
+
+  // Clip out any markdown wrapper strings if the AI included them
+  rawDiagram = rawDiagram.replace(/```mermaid/g, '').replace(/```/g, '').trim();
+
+  // Ensure it has a baseline flowchart layout initialization prefix
+  if (!rawDiagram.startsWith('graph') && !rawDiagram.startsWith('flowchart')) {
+    rawDiagram = 'flowchart LR\n' + rawDiagram;
+  }
+
+  // Inject sanitized text securely
+  diagramContainer.textContent = rawDiagram;
+
+  // 2. Compile and render the graph layout
   try {
     await mermaid.run({ nodes: [diagramContainer] });
   } catch (parseError) {
     console.warn("Mermaid parsing hiccup caught:", parseError);
+    // Graceful visual fallback for structural discrepancies
+    diagramContainer.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem; text-align:center; padding:1rem; margin:0;">
+      Updating system architecture map diagram topology...
+    </p>`;
   }
 }
