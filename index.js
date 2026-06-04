@@ -27,16 +27,21 @@ let sessionHistory = [];
 
 // Sanitize AI-generated Mermaid diagrams to fix common syntax mistakes
 function sanitizeMermaid(raw) {
-  if (!raw || typeof raw !== "string") return "graph TD\n  A[No diagram available]";
+  if (!raw || typeof raw !== "string")
+    return "graph TD\n  A[No diagram available]";
   let diagram = raw.trim();
   // Ensure it starts with a valid graph declaration
   if (!diagram.startsWith("graph") && !diagram.startsWith("flowchart")) {
     diagram = "graph TD\n" + diagram;
   }
-  // Fix: remove stray > that appears after a closing pipe label: |text|> B => |text| B
+  // Fix: remove stray > after a closing pipe label: |text|> B => |text| B
   diagram = diagram.replace(/\|([^|]*)\|>/g, "|$1|");
-  // Fix: replace --> with --> (normalize any malformed arrows)
-  diagram = diagram.replace(/-+>/g, "-->");
+  // Fix: remove duplicated node ID after closing bracket: A[Label]A --> => A[Label] -->
+  diagram = diagram.replace(/(\])\s*[A-Za-z0-9_]+\s*(-->|---)/g, "$1 $2");
+  // Fix: remove parentheses from inside node labels — Mermaid misparses () inside []
+  diagram = diagram.replace(/\[([^\]]*)\]/g, (match, label) => {
+    return "[" + label.replace(/[()]/g, "") + "]";
+  });
   return diagram;
 }
 
@@ -93,44 +98,65 @@ app.post("/api/iniciar", async (req, res) => {
  * ENDPOINT: POST /api/accion
  * Purpose: Processes a user-submitted action, computes logical consequences, and updates variables.
  */
-app.post("/api/accion", async (req, res) => {
-  const { accionUsuario } = req.body;
-  if (!accionUsuario) {
-    return res
-      .status(400)
-      .json({ error: 'Missing required field "accionUsuario"' });
-  }
+app.post("/api/iniciar", async (req, res) => {
+  const { courseContent } = req.body; // Changed to English payload key
+  if (!courseContent)
+    return res.status(400).json({ error: 'Missing "courseContent"' });
 
-  console.log(`--- Processing technical action: "${accionUsuario}" ---`);
+  console.log("--- Initializing new simulation with Groq (English) ---");
 
-  // Feed the user's interactive step into the running context history
-  sessionHistory.push({
-    role: "user",
-    content: `The user executes the following action: "${accionUsuario}". Calculate physical/logical impact, update state variables, rewrite the Mermaid diagram, and output the updated state.`,
-  });
+  sessionHistory = [
+    { role: "system", content: SYSTEM_PROMPT },
+    {
+      role: "user",
+      content: `Here is the study material to base the simulation on: "${courseContent}". Generate the initial practice scenario.`,
+    },
+  ];
 
   try {
     const response = await groq.chat.completions.create({
       messages: sessionHistory,
-      model: "llama-3.3-70b-versatile",
+      model: "llama3-8b-8192",
       temperature: 0.1,
       response_format: { type: "json_object" },
     });
 
     const replyText = response.choices[0].message.content;
-
     sessionHistory.push({ role: "assistant", content: replyText });
-    const parsed = JSON.parse(replyText);
-    parsed.diagrama_flujo = sanitizeMermaid(parsed.diagrama_flujo);
-    res.json(parsed);
+    res.json(JSON.parse(replyText));
   } catch (error) {
-    console.error("Error encountered in /api/accion:", error);
-    res.status(500).json({
-      error: "Internal AI Engine error while processing user action.",
-    });
+    console.error("Error in /api/iniciar:", error);
+    res.status(500).json({ error: "AI Engine Error." });
   }
 });
 
+app.post("/api/accion", async (req, res) => {
+  const { userAction } = req.body; // Changed to English payload key
+  if (!userAction)
+    return res.status(400).json({ error: 'Missing "userAction"' });
+
+  console.log(`--- Processing action: "${userAction}" ---`);
+  sessionHistory.push({
+    role: "user",
+    content: `The user executes the following action: "${userAction}". Calculate the impact, update variables, the Mermaid diagram, and define the new situation.`,
+  });
+
+  try {
+    const response = await groq.chat.completions.create({
+      messages: sessionHistory,
+      model: "llama3-8b-8192",
+      temperature: 0.1,
+      response_format: { type: "json_object" },
+    });
+
+    const replyText = response.choices[0].message.content;
+    sessionHistory.push({ role: "assistant", content: replyText });
+    res.json(JSON.parse(replyText));
+  } catch (error) {
+    console.error("Error in /api/accion:", error);
+    res.status(500).json({ error: "AI Engine Error." });
+  }
+});
 // Configure and start up the server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
