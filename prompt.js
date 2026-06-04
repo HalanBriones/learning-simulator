@@ -24,7 +24,7 @@ El formato del JSON debe ser exactamente este:
       "estado": "normal"
     }
   ],
-  "diagrama_flujo": "Código de diagrama Mermaid.js válido que represente las conexiones actuales y estados en texto plano.",
+  "diagrama_flujo": "Código Mermaid.js flowchart TD válido. REGLAS CRÍTICAS: (1) Siempre empieza con 'graph TD' en la primera línea. (2) Los nodos usan corchetes: A[Texto]. (3) Las flechas con etiqueta usan EXACTAMENTE este formato: A-->|etiqueta| B  — NUNCA uses el símbolo > después del pipe de cierre. (4) Usa solo caracteres ASCII en etiquetas de flecha; mueve texto especial al nodo destino. Ejemplo válido: graph TD\\n  A[Sistema] -->|señal OK| B[Módulo B]\\n  B -->|fallo| C[Alarma]",
   "opciones_accion": [
     { "id": "opt_1", "texto": "Primera opción de acción disponible" },
     { "id": "opt_2", "texto": "Segunda opción de acción disponible" }

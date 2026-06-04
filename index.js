@@ -25,6 +25,21 @@ const groq = new Groq({ apiKey: process.env.MY_GROQ_KEY });
 // Array to store the ongoing session messages (conversational state)
 let sessionHistory = [];
 
+// Sanitize AI-generated Mermaid diagrams to fix common syntax mistakes
+function sanitizeMermaid(raw) {
+  if (!raw || typeof raw !== "string") return "graph TD\n  A[No diagram available]";
+  let diagram = raw.trim();
+  // Ensure it starts with a valid graph declaration
+  if (!diagram.startsWith("graph") && !diagram.startsWith("flowchart")) {
+    diagram = "graph TD\n" + diagram;
+  }
+  // Fix: remove stray > that appears after a closing pipe label: |text|> B => |text| B
+  diagram = diagram.replace(/\|([^|]*)\|>/g, "|$1|");
+  // Fix: replace --> with --> (normalize any malformed arrows)
+  diagram = diagram.replace(/-+>/g, "-->");
+  return diagram;
+}
+
 /**
  * ENDPOINT: POST /api/iniciar
  * Purpose: Initializes a brand new simulation scenario based on a technical training text.
@@ -63,7 +78,9 @@ app.post("/api/iniciar", async (req, res) => {
     sessionHistory.push({ role: "assistant", content: replyText });
 
     // Parse the raw text into a valid JSON object and return it to the frontend
-    res.json(JSON.parse(replyText));
+    const parsed = JSON.parse(replyText);
+    parsed.diagrama_flujo = sanitizeMermaid(parsed.diagrama_flujo);
+    res.json(parsed);
   } catch (error) {
     console.error("Error encountered in /api/iniciar:", error);
     res
@@ -103,7 +120,9 @@ app.post("/api/accion", async (req, res) => {
     const replyText = response.choices[0].message.content;
 
     sessionHistory.push({ role: "assistant", content: replyText });
-    res.json(JSON.parse(replyText));
+    const parsed = JSON.parse(replyText);
+    parsed.diagrama_flujo = sanitizeMermaid(parsed.diagrama_flujo);
+    res.json(parsed);
   } catch (error) {
     console.error("Error encountered in /api/accion:", error);
     res.status(500).json({
