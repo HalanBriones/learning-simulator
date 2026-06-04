@@ -1,11 +1,18 @@
 import express from "express";
 import cors from "cors";
-import Groq from "groq-sdk"; // Import the official Groq SDK
+import Groq from "groq-sdk";
 import { SYSTEM_PROMPT } from "./prompt.js";
+import { fileURLToPath } from "url";
+import path from "path";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+//Bridge and connection to the frontend
+app.use(express.static(path.join(__dirname, "public")));
 
 // Initialize Groq using your secure Replit Secret environment variable
 const groq = new Groq({ apiKey: process.env.MY_GROQ_KEY });

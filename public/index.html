@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Troubleshooting Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: false, theme: "dark" });
+    </script>
+  </head>
+  <body>
+    <div id="setup-screen" class="container">
+      <header>
+        <h1>Simulation Engine Setup</h1>
+        <p>
+          Paste your course material below to generate a real-world practice
+          environment.
+        </p>
+      </header>
+      <main>
+        <textarea
+          id="course-content"
+          placeholder="Example: Network routing basics: The IP protocol manages packet addressing..."
+        ></textarea>
+        <button id="start-btn" onclick="initSimulation()">
+          Launch Simulation
+        </button>
+      </main>
+    </div>
+
+    <div id="dashboard-screen" class="container hidden">
+      <header class="dashboard-header">
+        <div>
+          <span class="badge">LIVE SIMULATION</span>
+          <h1 id="phase-title">Loading Phase...</h1>
+        </div>
+        <button class="reset-btn" onclick="window.location.reload()">
+          Reset Engine
+        </button>
+      </header>
+
+      <div class="grid-layout">
+        <div class="column left-col">
+          <div class="card">
+            <h2>Current Situation</h2>
+            <p id="narrative-text">Analyzing the environment...</p>
+          </div>
+
+          <div class="card">
+            <h2>System Architecture Map</h2>
+            <div id="mermaid-diagram" class="mermaid"></div>
+          </div>
+        </div>
+
+        <div class="column right-col">
+          <div class="card">
+            <h2>Telemetry & System Metrics</h2>
+            <div id="gauges-container" class="gauges-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="action-zone">
+        <h2>Select Your Tactical Action</h2>
+        <div id="actions-container" class="actions-grid"></div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
