@@ -33,7 +33,14 @@
     <div id="dashboard-screen" class="container hidden">
       <header class="dashboard-header">
         <div>
-          <h1 style="margin: 0; font-size: 1.4rem; color: var(--accent-blue)">
+          <h1
+            style="
+              margin: 0;
+              font-size: 1.4rem;
+              color: var(--accent-blue);
+              font-family: inherit;
+            "
+          >
             FIELD TRAINING RUN CONSOLE
           </h1>
           <span
@@ -63,23 +70,21 @@
       </header>
 
       <div class="grid-layout">
-        <div class="column left-col left-stack">
+        <div class="column left-stack">
           <div id="narrative-panel" class="card">
             <h2>Current Situation</h2>
             <p id="narrative-text">Analyzing the environment...</p>
           </div>
 
           <div id="map-panel" class="card">
-            <h2>System Architecture Map</h2>
-            <div id="mermaid-diagram" class="mermaid"></div>
+            <h2>Live Diagnostic Status Matrix</h2>
+            <div id="mermaid-diagram"></div>
           </div>
         </div>
 
-        <div class="column right-col">
-          <div class="card">
-            <h2>Telemetry & System Metrics</h2>
-            <div id="gauges-container" class="gauges-list"></div>
-          </div>
+        <div class="column right-col card">
+          <h2>Telemetry & System Metrics</h2>
+          <div id="gauges-container"></div>
         </div>
       </div>
 
