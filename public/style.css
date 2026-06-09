@@ -137,18 +137,18 @@ header {
 /* Visual Telemetry Rack Components */
 .gauge-item {
   background: #11161e;
-  padding: 16px;
-  margin-bottom: 14px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
   border-left: 4px solid var(--accent-blue);
 }
 .gauge-header {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .progress-bar-bg {
   background: #1e2633;
-  height: 12px;
+  height: 8px;
   border-radius: 2px;
   overflow: hidden;
 }
