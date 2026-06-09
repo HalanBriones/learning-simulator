@@ -65,23 +65,24 @@ button.primary-btn {
 }
 button.primary-btn:hover { background: var(--accent-amber); }
 
-/* Main Field Console Grid */
+/* INTEGRATED: Main Field Console Workspace Rules */
 #dashboard-screen {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  grid-template-rows: auto 1fr auto;
-  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Locks dashboard perfectly to the screen height view */
   box-sizing: border-box;
+  background-color: var(--bg-main);
+  overflow: hidden; /* Stops the outer web browser window from scrolling */
 }
 
 header {
-  grid-column: span 2;
   background: var(--bg-card);
   border-bottom: 2px solid var(--border-glow);
   padding: 12px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-shrink: 0; /* Keeps header tightly at a consistent height */
 }
 
 .beacon-indicator {
@@ -97,11 +98,11 @@ header {
 
 /* Grid layout spans both dashboard columns */
 .grid-layout {
-  grid-column: span 2;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 12px;
   padding: 12px;
+  flex: 1;
   overflow: hidden;
 }
 
@@ -126,7 +127,8 @@ header {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  height: calc(100vh - 150px);
+  height: 100%;
+  overflow: hidden;
 }
 
 #narrative-panel { flex: 1; }
@@ -153,17 +155,17 @@ header {
 .progress-bar-fill { height: 100%; width: 0%; transition: width 0.4s ease; }
 .progress-bar-fill.optimal { background: var(--status-optimal); }
 .progress-bar-fill.warning { background: var(--accent-amber); }
-.progress-bar-fill.critical { 
-  background: var(--status-critical); 
+.progress-bar-fill.critical {
+  background: var(--status-critical);
   animation: flash 0.5s infinite alternate;
 }
 
 /* Control Room Base Actions Row */
 footer {
-  grid-column: span 2;
   background: var(--bg-card);
   border-top: 2px solid var(--border-glow);
   padding: 16px;
+  flex-shrink: 0;
 }
 #actions-container {
   display: grid;
