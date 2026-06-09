@@ -27,14 +27,16 @@ const groq = new Groq({ apiKey: process.env.MY_GROQ_KEY });
 // In-memory session history (resets on server restart)
 let sessionHistory = [];
 
-// Sanitize AI-generated Mermaid diagrams to fix common syntax mistakes
+// Sanitize the flow_diagram field — handles both Mermaid and Markdown table formats
 function sanitizeMermaid(raw) {
   if (!raw || typeof raw !== "string")
-    return "graph TD\n  A[No diagram available]";
+    return "No diagram available.";
   let diagram = raw.trim();
   // Strip markdown code fences if the AI wrapped it
   diagram = diagram.replace(/```mermaid/g, "").replace(/```/g, "").trim();
-  // Ensure it starts with a valid graph declaration
+  // If it's a markdown table (starts with |), return as-is — no Mermaid processing needed
+  if (diagram.startsWith("|")) return diagram;
+  // Mermaid path: ensure valid graph declaration
   if (!diagram.startsWith("graph") && !diagram.startsWith("flowchart")) {
     diagram = "flowchart LR\n" + diagram;
   }

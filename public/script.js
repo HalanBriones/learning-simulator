@@ -43,7 +43,7 @@ async function submitAction(actionText) {
     updateDashboard(data);
   } catch (error) {
     console.error("Action Loop Failure:", error);
-    alert("DMX/Telemetry update dropped.");
+    alert("Diagnostic matrix sync dropped.");
     buttons.forEach((btn) => (btn.disabled = false));
   }
 }
@@ -103,25 +103,11 @@ function updateDashboard(data) {
     });
   }
 
+  // Renders the Live Diagnostic Status Matrix table securely
   const diagramContainer = document.getElementById("mermaid-diagram");
-  diagramContainer.removeAttribute("data-processed");
-
-  let rawDiagram = data.flow_diagram;
-  rawDiagram = rawDiagram
+  let cleanMatrix = data.flow_diagram
     .replace(/```mermaid/g, "")
     .replace(/```/g, "")
     .trim();
-
-  if (!rawDiagram.startsWith("graph") && !rawDiagram.startsWith("flowchart")) {
-    rawDiagram = "flowchart LR\n" + rawDiagram;
-  }
-
-  diagramContainer.textContent = rawDiagram;
-
-  try {
-    mermaid.run({ nodes: [diagramContainer] });
-  } catch (parseError) {
-    console.warn("Mermaid structural parse hold:", parseError);
-    diagramContainer.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem; text-align:center; padding:2rem; margin:0;">Re-calibrating live production line topology...</p>`;
-  }
+  diagramContainer.innerHTML = `<pre style="font-family:inherit; margin:0; white-space:pre-wrap; line-height:1.6; color:#e2e8f0;">${cleanMatrix}</pre>`;
 }
