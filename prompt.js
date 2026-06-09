@@ -19,7 +19,8 @@ You must reply exclusively with a valid JSON object matching this exact structur
       "type": "gauge",
       "label": "Use trade units (e.g., Load Phase A (Amps), Master Output (dB), Line Voltage (V))",
       "value": 95,
-      "status": "critical"
+      "status": "critical",
+      "_note": "value MUST always be an integer from 0 to 100 representing severity/load percentage — never a raw unit like 240 or -6"
     },
     {
       "id": "metric_2",

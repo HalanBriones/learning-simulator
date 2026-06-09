@@ -68,7 +68,7 @@ function updateDashboard(data) {
           <strong style="color: ${metric.status === "critical" ? "var(--status-critical)" : "#fff"}">${metric.value}</strong>
         </div>
         <div class="progress-bar-bg">
-          <div class="progress-bar-fill ${metric.status}" style="width: ${Math.min(metric.value, 100)}%"></div>
+          <div class="progress-bar-fill ${metric.status}" style="width: ${Math.max(0, Math.min(parseFloat(metric.value) || 0, 100))}%"></div>
         </div>
       </div>
     `;
