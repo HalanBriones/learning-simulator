@@ -54,6 +54,16 @@ function updateDashboard(data) {
   document.getElementById("narrative-text").innerText =
     data.narrative.situation;
 
+  // Render action feedback if present
+  const feedbackPanel = document.getElementById("feedback-panel");
+  const feedbackText = document.getElementById("feedback-text");
+  if (data.action_feedback) {
+    feedbackText.innerText = data.action_feedback;
+    feedbackPanel.style.display = "block";
+  } else {
+    feedbackPanel.style.display = "none";
+  }
+
   let systemThreatStatus = "optimal";
   const gaugesContainer = document.getElementById("gauges-container");
   gaugesContainer.innerHTML = "";
