@@ -94,9 +94,9 @@ function updateDashboard(data) {
       <div class="gauge-item" style="border-left-color: ${statusColor}">
         <div class="gauge-header">
           <span style="color: var(--text-muted)">⚙️ ${metric.label}</span>
-          <div style="display:flex; align-items:center; gap:6px; line-height:1;">
-            <span style="display:inline-flex; align-items:center; height:18px; font-size:0.65rem; font-weight:bold; color:${statusColor}; border:1px solid ${statusColor}; padding:0 5px; border-radius:2px; letter-spacing:1px;">${statusLabel}</span>
-            <strong style="display:inline-flex; align-items:center; height:18px; color:${statusColor}; font-size:0.9rem;">${displayVal}<span style="font-size:0.7rem; opacity:0.6; margin-left:3px;">/ ${max}</span></strong>
+          <div style="display:flex; align-items:center; gap:5px; line-height:1;">
+            <span style="display:inline-flex; align-items:center; height:16px; font-size:0.6rem; font-weight:bold; color:${statusColor}; border:1px solid ${statusColor}; padding:0 4px; border-radius:2px; letter-spacing:1px;">${statusLabel}</span>
+            <strong style="display:inline-flex; align-items:center; height:16px; color:${statusColor}; font-size:0.82rem;">${displayVal}<span style="font-size:0.65rem; opacity:0.6; margin-left:3px;">/ ${max}</span></strong>
           </div>
         </div>
         <div class="progress-bar-bg">
