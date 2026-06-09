@@ -103,11 +103,32 @@ function updateDashboard(data) {
     });
   }
 
-  // Renders the Live Diagnostic Status Matrix table securely
+  // INTEGRATED: Parses raw table text into clean, perfectly aligned browser table rows
   const diagramContainer = document.getElementById("mermaid-diagram");
   let cleanMatrix = data.flow_diagram
     .replace(/```mermaid/g, "")
     .replace(/```/g, "")
     .trim();
-  diagramContainer.innerHTML = `<pre style="font-family:inherit; margin:0; white-space:pre-wrap; line-height:1.6; color:#e2e8f0;">${cleanMatrix}</pre>`;
+
+  // Split raw incoming text into a row list, discarding line dividers
+  const lines = cleanMatrix.split('\n').filter(line => line.trim() !== '' && !line.includes(':---'));
+
+  let tableHTML = `<table style="width:100%; border-collapse: collapse; font-family:inherit; font-size:0.9rem; text-align:left; color:#e2e8f0;">`;
+
+  lines.forEach((line, index) => {
+    // Isolate cells by dividing strings at the pipe (|) markers
+    const columns = line.split('|').map(col => col.trim()).filter(col => col !== '');
+
+    if (columns.length > 0) {
+      // Bold headers uniquely, then trace subtle panel board grid-lines underneath entries
+      tableHTML += `<tr style="${index === 0 ? 'border-bottom:2px solid var(--accent-blue); color:var(--accent-amber); font-weight:bold;' : 'border-bottom:1px solid #1e2633;'}">`;
+      columns.forEach(cell => {
+        tableHTML += `<td style="padding:10px 8px;">${cell}</td>`;
+      });
+      tableHTML += `</tr>`;
+    }
+  });
+
+  tableHTML += `</table>`;
+  diagramContainer.innerHTML = tableHTML;
 }
