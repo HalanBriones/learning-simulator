@@ -83,7 +83,12 @@ function updateDashboard(data) {
         ? "WARNING"
         : "OPTIMAL";
 
-    const pct = Math.max(0, Math.min(parseFloat(metric.value) || 0, 100));
+    const val = parseFloat(metric.value) ?? 0;
+    const max = parseFloat(metric.max) || 100;
+    // Bar fills as value/max — clamp to 0–100% visually, but show real value as text
+    const pct = Math.max(0, Math.min((val / max) * 100, 100));
+    // Display raw value — trim trailing zeros for clean readout
+    const displayVal = Number.isInteger(val) ? val : parseFloat(val.toFixed(2));
 
     const gaugeHTML = `
       <div class="gauge-item" style="border-left-color: ${statusColor}">
@@ -91,7 +96,7 @@ function updateDashboard(data) {
           <span style="color: var(--text-muted)">⚙️ ${metric.label}</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="font-size:0.7rem; font-weight:bold; color:${statusColor}; border:1px solid ${statusColor}; padding:1px 6px; border-radius:2px; letter-spacing:1px;">${statusLabel}</span>
-            <strong style="color:${statusColor}; font-size:1.1rem;">${pct}%</strong>
+            <strong style="color:${statusColor}; font-size:1.1rem;">${displayVal} <span style="font-size:0.75rem; opacity:0.7;">/ ${max}</span></strong>
           </div>
         </div>
         <div class="progress-bar-bg">
