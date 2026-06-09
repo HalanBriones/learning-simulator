@@ -61,14 +61,31 @@ function updateDashboard(data) {
   data.visual_elements.forEach((metric) => {
     if (metric.status === "critical") systemThreatStatus = "critical";
 
+    const statusColor = metric.status === "critical"
+      ? "var(--status-critical)"
+      : metric.status === "warning"
+        ? "var(--accent-amber)"
+        : "var(--status-optimal)";
+
+    const statusLabel = metric.status === "critical"
+      ? "CRITICAL"
+      : metric.status === "warning"
+        ? "WARNING"
+        : "OPTIMAL";
+
+    const pct = Math.max(0, Math.min(parseFloat(metric.value) || 0, 100));
+
     const gaugeHTML = `
-      <div class="gauge-item" style="border-left-color: ${metric.status === "critical" ? "var(--status-critical)" : "var(--accent-blue)"}">
+      <div class="gauge-item" style="border-left-color: ${statusColor}">
         <div class="gauge-header">
-          <span>⚙️ ${metric.label}</span>
-          <strong style="color: ${metric.status === "critical" ? "var(--status-critical)" : "#fff"}">${metric.value}</strong>
+          <span style="color: var(--text-muted)">⚙️ ${metric.label}</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:0.7rem; font-weight:bold; color:${statusColor}; border:1px solid ${statusColor}; padding:1px 6px; border-radius:2px; letter-spacing:1px;">${statusLabel}</span>
+            <strong style="color:${statusColor}; font-size:1.1rem;">${pct}%</strong>
+          </div>
         </div>
         <div class="progress-bar-bg">
-          <div class="progress-bar-fill ${metric.status}" style="width: ${Math.max(0, Math.min(parseFloat(metric.value) || 0, 100))}%"></div>
+          <div class="progress-bar-fill ${metric.status}" style="width: ${pct}%"></div>
         </div>
       </div>
     `;
