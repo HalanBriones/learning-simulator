@@ -24,7 +24,7 @@
           id="course-content"
           placeholder="Example: Network routing basics: The IP protocol manages packet addressing..."
         ></textarea>
-        <button id="start-btn" onclick="initSimulation()">
+        <button id="start-btn" class="primary-btn" onclick="initSimulation()">
           Launch Simulation
         </button>
       </main>
@@ -33,22 +33,43 @@
     <div id="dashboard-screen" class="container hidden">
       <header class="dashboard-header">
         <div>
-          <span class="badge">LIVE SIMULATION</span>
-          <h1 id="phase-title">Loading Phase...</h1>
+          <h1 style="margin: 0; font-size: 1.4rem; color: var(--accent-blue)">
+            FIELD TRAINING RUN CONSOLE
+          </h1>
+          <span
+            id="phase-title"
+            style="font-size: 0.85rem; color: var(--text-muted)"
+            >ZONE: WAITING DISPATCH</span
+          >
         </div>
-        <button class="reset-btn" onclick="window.location.reload()">
-          Reset Engine
-        </button>
+
+        <div style="display: flex; align-items: center; gap: 15px">
+          <div id="master-beacon" class="beacon-indicator">SYSTEM STANDBY</div>
+          <button
+            class="reset-btn"
+            onclick="window.location.reload()"
+            style="
+              background: none;
+              border: 1px solid var(--border-glow);
+              color: var(--text-muted);
+              padding: 6px 12px;
+              cursor: pointer;
+              font-family: inherit;
+            "
+          >
+            Reset Engine
+          </button>
+        </div>
       </header>
 
       <div class="grid-layout">
-        <div class="column left-col">
-          <div class="card">
+        <div class="column left-col left-stack">
+          <div id="narrative-panel" class="card">
             <h2>Current Situation</h2>
             <p id="narrative-text">Analyzing the environment...</p>
           </div>
 
-          <div class="card">
+          <div id="map-panel" class="card">
             <h2>System Architecture Map</h2>
             <div id="mermaid-diagram" class="mermaid"></div>
           </div>

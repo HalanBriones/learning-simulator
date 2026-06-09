@@ -1,148 +1,198 @@
 :root {
-  --bg-dark: #0f172a;
-  --bg-card: #1e293b;
-  --accent-blue: #38bdf8;
-  --text-main: #f8fafc;
+  --bg-main: #0c0f12;
+  --bg-card: #151a22;
+  --bg-input: #1a2332;
+  --accent-amber: #ffb703;
+  --accent-blue: #00b4d8;
+  --status-critical: #ef233c;
+  --status-optimal: #38b000;
+  --text-main: #e2e8f0;
   --text-muted: #94a3b8;
-  --status-normal: #10b981;
-  --status-warning: #f59e0b;
-  --status-critical: #ef4444;
+  --border-glow: #24344d;
 }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg-dark);
+  padding: 0;
+  background-color: var(--bg-main);
+  font-family: 'Courier New', Courier, monospace;
   color: var(--text-main);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
 }
 
 .hidden { display: none !important; }
 
-/* Setup Screen */
+/* Setup Intake Window */
+#setup-screen {
+  max-width: 650px;
+  margin: 10% auto;
+  padding: 2.5rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border-glow);
+  box-shadow: 0 0 20px rgba(0, 180, 216, 0.15);
+  border-radius: 4px;
+}
+
+h2, h3 {
+  color: var(--accent-amber);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0;
+}
+
 textarea {
   width: 100%;
-  height: 200px;
-  background-color: var(--bg-card);
-  border: 1px solid #334155;
-  border-radius: 8px;
-  color: var(--text-main);
-  padding: 1rem;
+  height: 160px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-glow);
+  color: #fff;
+  padding: 12px;
+  font-family: inherit;
   box-sizing: border-box;
-  font-size: 1rem;
   resize: vertical;
 }
 
-button {
-  background-color: var(--accent-blue);
+button.primary-btn {
+  background: var(--accent-blue);
   color: #000;
-  border: none;
-  padding: 0.75rem 1.5rem;
   font-weight: bold;
-  border-radius: 6px;
+  border: none;
+  padding: 14px 24px;
   cursor: pointer;
-  font-size: 1rem;
-  margin-top: 1rem;
+  width: 100%;
+  margin-top: 15px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+button.primary-btn:hover { background: var(--accent-amber); }
+
+/* Main Field Console Grid */
+#dashboard-screen {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  box-sizing: border-box;
 }
 
-/* Dashboard Layout */
-.dashboard-header {
+header {
+  grid-column: span 2;
+  background: var(--bg-card);
+  border-bottom: 2px solid var(--border-glow);
+  padding: 12px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #334155;
-  padding-bottom: 1rem;
-  margin-bottom: 1.5rem;
 }
 
-.badge {
-  background: rgba(56, 189, 248, 0.2);
-  color: var(--accent-blue);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
+.beacon-indicator {
+  padding: 6px 12px;
+  background: rgba(56, 176, 0, 0.2);
+  border: 1px solid var(--status-optimal);
+  color: var(--status-optimal);
   font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 3px;
+  animation: pulse 2s infinite;
 }
 
+/* Grid layout spans both dashboard columns */
 .grid-layout {
+  grid-column: span 2;
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
 }
 
+/* Card panels */
 .card {
-  background-color: var(--bg-card);
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  padding: 20px;
+  overflow-y: auto;
 }
 
-h2 {
-  font-size: 1.1rem;
-  color: var(--text-muted);
-  margin-top: 0;
-  border-bottom: 1px solid #334155;
-  padding-bottom: 0.5rem;
+/* Screen Panels */
+.panel {
+  background: var(--bg-card);
+  margin: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-glow);
+  overflow-y: auto;
 }
 
-/* Gauges & Progress Bars */
+.left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: calc(100vh - 150px);
+}
+
+#narrative-panel { flex: 1; }
+#map-panel { flex: 1.5; background: #0e131b; }
+
+/* Visual Telemetry Rack Components */
 .gauge-item {
-  margin-bottom: 1rem;
+  background: #11161e;
+  padding: 16px;
+  margin-bottom: 14px;
+  border-left: 4px solid var(--accent-blue);
 }
 .gauge-header {
   display: flex;
   justify-content: space-between;
-  font-size: 0.9rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 8px;
 }
 .progress-bar-bg {
-  background-color: #0f172a;
+  background: #1e2633;
   height: 12px;
-  border-radius: 6px;
+  border-radius: 2px;
   overflow: hidden;
 }
-.progress-bar-fill {
-  height: 100%;
-  width: 0%;
-  transition: width 0.5s ease-in-out;
+.progress-bar-fill { height: 100%; width: 0%; transition: width 0.4s ease; }
+.progress-bar-fill.optimal { background: var(--status-optimal); }
+.progress-bar-fill.warning { background: var(--accent-amber); }
+.progress-bar-fill.critical { 
+  background: var(--status-critical); 
+  animation: flash 0.5s infinite alternate;
 }
 
-/* Status colors */
-.progress-bar-fill.normal   { background-color: var(--status-normal); }
-.progress-bar-fill.warning  { background-color: var(--status-warning); }
-.progress-bar-fill.critical { background-color: var(--status-critical); }
-
-/* Action Interface */
-.action-zone {
-  margin-top: 2rem;
-  background-color: #111827;
-  padding: 1.5rem;
-  border-radius: 8px;
-  border: 1px dashed #475569;
+/* Control Room Base Actions Row */
+footer {
+  grid-column: span 2;
+  background: var(--bg-card);
+  border-top: 2px solid var(--border-glow);
+  padding: 16px;
 }
-.actions-grid {
+#actions-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: 16px;
 }
 .action-btn {
-  background-color: #334155;
+  background: #1b2431;
   color: var(--text-main);
-  border: 1px solid #475569;
+  border: 1px solid var(--border-glow);
+  padding: 16px;
   text-align: left;
-  padding: 1rem;
-  border-radius: 6px;
-  margin: 0;
+  font-family: inherit;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
-.action-btn:hover {
-  background-color: #475569;
-  border-color: var(--accent-blue);
+.action-btn:hover:not(:disabled) {
+  border-color: var(--accent-amber);
+  background: #222d3d;
+  color: var(--accent-amber);
+}
+.action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+@keyframes flash {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
 }
