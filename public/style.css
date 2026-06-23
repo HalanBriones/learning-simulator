@@ -8,15 +8,22 @@
   --status-optimal: #38b000;
   --text-main: #e2e8f0;
   --text-muted: #94a3b8;
-  --border-glow: #24344d;
+  --border-glow: rgba(36, 52, 77, 0.5); /* OPTIMIZED: Softer translucent border base */
+}
+
+/* Force border-box sizing across all elements to lock exact layout math in place */
+*, *:before, *:after {
+  box-sizing: border-box !important;
 }
 
 body {
   margin: 0;
   padding: 0;
   background-color: var(--bg-main);
-  font-family: 'Courier New', Courier, monospace;
+  /* UPGRADED: Swapped legacy monospace look for a high-end, clean dashboard font stack */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
 }
 
 .hidden { display: none !important; }
@@ -27,18 +34,19 @@ body {
   margin: 10% auto;
   padding: 2.5rem;
   background: var(--bg-card);
-  border: 2px solid var(--border-glow);
-  box-shadow: 0 0 20px rgba(0, 180, 216, 0.15);
-  border-radius: 4px;
+  border: 1px solid rgba(0, 180, 216, 0.2); /* OPTIMIZED: Elegant, softer glowing border */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 180, 216, 0.08);
+  border-radius: 16px; /* UPGRADED: Smooth modern card rounding */
 }
 
 h2, h3 {
   color: var(--accent-amber);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px; /* OPTIMIZED: Cleaner modern text spacing */
   margin-top: 0;
   margin-bottom: 8px;
   font-size: 0.85rem;
+  font-weight: 700;
 }
 
 textarea {
@@ -47,54 +55,68 @@ textarea {
   background: var(--bg-input);
   border: 1px solid var(--border-glow);
   color: #fff;
-  padding: 12px;
+  padding: 14px;
   font-family: inherit;
-  box-sizing: border-box;
   resize: vertical;
+  border-radius: 10px; /* UPGRADED: Softened input edges */
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(0, 180, 216, 0.15);
 }
 
 button.primary-btn {
   background: var(--accent-blue);
   color: #000;
-  font-weight: bold;
+  font-weight: 700;
   border: none;
   padding: 14px 24px;
   cursor: pointer;
   width: 100%;
   margin-top: 15px;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
   transition: all 0.2s ease;
+  border-radius: 10px; /* UPGRADED: Clean, non-boxy button shape */
 }
-button.primary-btn:hover { background: var(--accent-amber); }
+button.primary-btn:hover { 
+  background: var(--accent-amber);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 183, 3, 0.2);
+}
 
 /* INTEGRATED: Main Field Console Workspace Rules */
 #dashboard-screen {
   display: flex;
   flex-direction: column;
-  height: 100vh; /* Locks dashboard perfectly to the screen height view */
-  box-sizing: border-box;
+  height: 100vh; 
   background-color: var(--bg-main);
-  overflow: hidden; /* Stops the outer web browser window from scrolling */
+  overflow: hidden; 
 }
 
 header {
   background: var(--bg-card);
-  border-bottom: 2px solid var(--border-glow);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* OPTIMIZED: Clean separator line */
   padding: 12px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-shrink: 0; /* Keeps header tightly at a consistent height */
+  flex-shrink: 0; 
 }
 
 .beacon-indicator {
-  padding: 6px 12px;
-  background: rgba(56, 176, 0, 0.2);
+  padding: 6px 14px;
+  background: rgba(56, 176, 0, 0.1);
   border: 1px solid var(--status-optimal);
   color: var(--status-optimal);
-  font-weight: bold;
+  font-weight: 700;
   text-transform: uppercase;
-  border-radius: 3px;
+  border-radius: 30px; /* UPGRADED: Sleek modern pill-shaped indicator badge */
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
   animation: pulse 2s infinite;
 }
 
@@ -108,12 +130,14 @@ header {
   overflow: hidden;
 }
 
-/* Card panels */
+/* Card panels - Kept layout mechanics, refined visuals */
 .card {
   background: var(--bg-card);
-  border: 1px solid var(--border-glow);
-  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04); /* OPTIMIZED: Subtly layered border */
+  padding: 16px;
   overflow-y: auto;
+  border-radius: 14px; /* UPGRADED: Smooth container edges */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* Screen Panels */
@@ -121,8 +145,9 @@ header {
   background: var(--bg-card);
   margin: 12px;
   padding: 20px;
-  border: 1px solid var(--border-glow);
+  border: 1px solid rgba(255, 255, 255, 0.04);
   overflow-y: auto;
+  border-radius: 14px; /* UPGRADED: Consistently rounded screen frames */
 }
 
 .left-stack, .right-stack {
@@ -133,30 +158,36 @@ header {
   overflow: hidden;
 }
 
-#narrative-panel { flex: 1; }
-#equipment-panel { flex: 1.5; }
+#narrative-panel { flex: 0 0 auto; max-height: 120px; }
+#equipment-panel { flex: 1; }
 
 /* Visual Telemetry Rack Components */
 .gauge-item {
-  background: #11161e;
-  padding: 7px 12px;
-  margin-bottom: 6px;
+  background: rgba(255, 255, 255, 0.015); /* OPTIMIZED: Softer embedded panel background */
+  padding: 10px 14px;
+  margin-bottom: 8px;
   border-left: 3px solid var(--accent-blue);
+  border-radius: 0 10px 10px 0; /* UPGRADED: Rounded trailing edges */
 }
 .gauge-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 5px;
-  font-size: 0.8rem;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
 }
 .progress-bar-bg {
-  background: #1e2633;
-  height: 6px;
-  border-radius: 2px;
+  background: #090d14; /* OPTIMIZED: Deep, premium color bar track */
+  height: 8px; /* Slightly thicker track for easier viewing */
+  border-radius: 100px; /* UPGRADED: Completely rounded pill-track */
   overflow: hidden;
 }
-.progress-bar-fill { height: 100%; width: 0%; transition: width 0.4s ease; }
+.progress-bar-fill { 
+  height: 100%; 
+  width: 0%; 
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+  border-radius: 100px; /* UPGRADED: Rounded bar filler heads */
+}
 .progress-bar-fill.optimal { background: var(--status-optimal); }
 .progress-bar-fill.warning { background: var(--accent-amber); }
 .progress-bar-fill.critical {
@@ -167,8 +198,8 @@ header {
 /* Control Room Base Actions Row */
 footer {
   background: var(--bg-card);
-  border-top: 2px solid var(--border-glow);
-  padding: 10px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05); /* OPTIMIZED: Subtle divider */
+  padding: 14px 16px;
   flex-shrink: 0;
 }
 #actions-container {
@@ -179,26 +210,31 @@ footer {
 .action-btn {
   background: #1b2431;
   color: var(--text-main);
-  border: 1px solid var(--border-glow);
+  border: 1px solid rgba(255, 255, 255, 0.04);
   padding: 16px;
   text-align: left;
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s ease;
+  border-radius: 10px; /* UPGRADED: Clean rounded touch targets */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  font-weight: 500;
 }
 .action-btn:hover:not(:disabled) {
   border-color: var(--accent-amber);
   background: #222d3d;
   color: var(--accent-amber);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
 }
-.action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.action-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
 @keyframes pulse {
-  0% { opacity: 0.6; }
-  50% { opacity: 1; }
-  100% { opacity: 0.6; }
+  0% { opacity: 0.7; }
+  50% { opacity: 1; filter: brightness(1.2); }
+  100% { opacity: 0.7; }
 }
 @keyframes flash {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
+  from { opacity: 0.6; }
+  to { opacity: 1; filter: brightness(1.2); }
 }
