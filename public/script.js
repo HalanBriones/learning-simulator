@@ -1,3 +1,5 @@
+let _currentPhotoKeyword = null;
+
 async function initSimulation() {
   const content = document.getElementById("course-content").value.trim();
   if (!content)
@@ -137,9 +139,10 @@ function updateDashboard(data) {
     });
   }
 
-  // NEW VISUAL CORE: Upgrades the panel with responsive imagery and clear status badges
+  // Only swap the photo when the equipment keyword actually changes (not on every action)
   const photoElement = document.getElementById("equipment-photo");
-  if (photoElement && data.equipment_keyword) {
+  if (photoElement && data.equipment_keyword && data.equipment_keyword !== _currentPhotoKeyword) {
+    _currentPhotoKeyword = data.equipment_keyword;
     const tags = data.equipment_keyword.split(",").map(t => encodeURIComponent(t.trim())).join(",");
     photoElement.src = `https://loremflickr.com/500/400/${tags}?lock=${Math.floor(Math.random() * 10000)}`;
   }
