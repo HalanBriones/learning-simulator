@@ -72,25 +72,23 @@
             <p id="narrative-text">Analyzing the environment...</p>
           </div>
 
-          <div id="equipment-panel" class="card" style="text-align: center">
+          <div id="equipment-panel" class="card" style="display: flex; flex-direction: column;">
             <h2>Active Equipment Inspection Bay</h2>
             <div
               style="
                 position: relative;
-                display: inline-block;
-                width: 100%;
-                height: 170px;
+                flex: 1;
                 border-radius: 8px;
-                margin-bottom: 10px;
                 background: #0e131b;
                 overflow: hidden;
+                min-height: 0;
               "
             >
               <img
                 id="equipment-photo"
-                src="https://loremflickr.com/500/180/technology"
+                src="https://loremflickr.com/500/400/technology"
                 alt="Equipment View"
-                style="width: 100%; height: 100%; object-fit: cover"
+                style="width: 100%; height: 100%; object-fit: cover; display: block;"
               />
               <span
                 id="equipment-badge"
