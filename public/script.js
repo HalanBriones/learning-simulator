@@ -141,7 +141,7 @@ function updateDashboard(data) {
   const photoElement = document.getElementById("equipment-photo");
   if (photoElement && data.equipment_keyword) {
     const keyword = encodeURIComponent(data.equipment_keyword);
-    photoElement.src = `https://source.unsplash.com/500x300/?${keyword}&sig=${Math.floor(Math.random() * 10000)}`;
+    photoElement.src = `https://loremflickr.com/500/180/${keyword}?lock=${Math.floor(Math.random() * 10000)}`;
   }
 
   const badge = document.getElementById("equipment-badge");
