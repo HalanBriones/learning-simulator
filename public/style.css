@@ -158,8 +158,8 @@ header {
   overflow: hidden;
 }
 
-#narrative-panel { flex: 0 0 auto; max-height: 120px; }
-#equipment-panel { flex: 1; }
+#narrative-panel { flex: 1; }
+#equipment-panel { flex: 1.5; }
 
 /* Visual Telemetry Rack Components */
 .gauge-item {

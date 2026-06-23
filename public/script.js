@@ -156,11 +156,4 @@ function updateDashboard(data) {
     }
   }
 
-  const specsContainer = document.getElementById("equipment-specs");
-  if (specsContainer) {
-    specsContainer.innerHTML = `
-      <div style="margin-bottom: 6px;"><strong>Component Model:</strong> ${data.equipment_name || "Generic"}</div>
-      <div><strong>Active Terminal State:</strong> ${data.equipment_reading || "No readings available"}</div>
-    `;
-  }
 }
