@@ -522,8 +522,53 @@ function updateDashboard(data) {
 
   const illustrationBox = document.getElementById("illustration-container");
   if (illustrationBox) {
-    const cat = (data.equipment_category || "default").toLowerCase().trim();
-    illustrationBox.innerHTML = EQUIPMENT_SVG[cat] || EQUIPMENT_SVG.default;
+    const raw = (data.equipment_category || "").toLowerCase().trim();
+    // Alias map — handles multi-word returns and common AI variations
+    const ALIASES = {
+      "network": "switch", "networking": "switch", "ethernet": "switch", "lan": "switch",
+      "hub": "switch", "network switch": "switch", "managed switch": "switch",
+      "wifi": "router", "wireless": "router", "gateway": "router", "firewall": "router",
+      "network router": "router", "access point": "router",
+      "circuit breaker": "breaker", "circuit": "breaker", "electrical": "breaker",
+      "fuse": "breaker", "mccb": "breaker", "mcb": "breaker",
+      "distribution board": "panel", "distribution": "panel", "switchboard": "panel",
+      "electrical panel": "panel", "load center": "panel",
+      "electric motor": "motor", "ac motor": "motor", "dc motor": "motor",
+      "induction motor": "motor", "servo": "motor",
+      "water pump": "pump", "centrifugal pump": "pump", "centrifugal": "pump",
+      "hydraulic": "pump", "sump pump": "pump",
+      "solar inverter": "solar", "solar panel": "solar", "pv": "solar",
+      "photovoltaic": "solar", "grid-tied": "solar", "string inverter": "solar",
+      "dc-ac inverter": "inverter", "power inverter": "inverter", "ups inverter": "inverter",
+      "ups": "battery", "uninterruptible": "battery", "battery bank": "battery",
+      "lead acid": "battery", "lithium": "battery",
+      "air conditioning": "hvac", "air handler": "hvac", "ac unit": "hvac",
+      "cooling": "hvac", "refrigeration": "hvac", "chiller": "hvac", "compressor": "hvac",
+      "rack server": "server", "datacenter": "server", "data center": "server",
+      "web server": "server", "rack unit": "server",
+      "fiber": "cable", "coax": "cable", "wiring": "cable", "fiber optic": "cable",
+      "patch cable": "cable", "ethernet cable": "cable",
+      "plc controller": "plc", "programmable logic": "plc", "programmable": "plc",
+      "variable frequency drive": "vfd", "variable frequency": "vfd", "frequency drive": "vfd",
+      "speed drive": "vfd", "drive": "vfd",
+      "temperature sensor": "sensor", "pressure sensor": "sensor", "probe": "sensor",
+      "transducer": "sensor", "level sensor": "sensor", "flow sensor": "sensor",
+      "protection relay": "relay", "contactor": "relay", "control relay": "relay",
+      "power transformer": "transformer", "isolation transformer": "transformer",
+      "step-up": "transformer", "step-down": "transformer",
+      "standby generator": "generator", "diesel generator": "generator",
+      "genset": "generator", "alternator": "generator",
+      "audio amplifier": "amplifier", "power amplifier": "amplifier",
+      "pa system": "amplifier", "mixing": "amplifier",
+    };
+    // 1. Exact match, 2. Alias match, 3. Substring match against known keys, 4. Default
+    const knownKeys = Object.keys(EQUIPMENT_SVG);
+    const resolved = EQUIPMENT_SVG[raw]
+      ? raw
+      : ALIASES[raw]
+      ?? knownKeys.find(k => raw.includes(k))
+      ?? "default";
+    illustrationBox.innerHTML = EQUIPMENT_SVG[resolved] || EQUIPMENT_SVG.default;
   }
 
   const faultOverlay = document.getElementById("fault-label-overlay");
