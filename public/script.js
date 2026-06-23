@@ -308,20 +308,100 @@ function updateDashboard(data) {
       <rect x="38" y="58" width="8" height="16" rx="3" fill="#0e1520" stroke="#ef233c" stroke-width="1.5"/>
       <circle cx="52" cy="40" r="3" fill="#ef233c"/>
     </svg>`,
-    inverter: `<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-      <rect x="8" y="12" width="104" height="56" rx="5" fill="#0e1520" stroke="#00b4d8" stroke-width="2"/>
-      <rect x="16" y="20" width="50" height="32" rx="3" fill="#090d14" stroke="#00b4d8" stroke-width="1"/>
-      <polyline points="20,44 28,44 32,28 40,52 48,36 54,44 62,44" fill="none" stroke="#ef233c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <line x1="16" y1="36" x2="66" y2="36" stroke="#00b4d8" stroke-width="0.5" opacity="0.3"/>
-      <rect x="74" y="20" width="30" height="14" rx="2" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
-      <rect x="74" y="38" width="30" height="14" rx="2" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
-      <line x1="80" y1="27" x2="98" y2="27" stroke="#38b000" stroke-width="1.5"/>
-      <line x1="80" y1="45" x2="98" y2="45" stroke="#ef233c" stroke-width="1.5"/>
-      <circle cx="108" cy="28" r="4" fill="#151a22" stroke="#ffb703" stroke-width="1.5"/>
-      <circle cx="108" cy="44" r="4" fill="#151a22" stroke="#ffb703" stroke-width="1.5"/>
-      <circle cx="20" cy="58" r="3" fill="#ef233c"/>
-      <circle cx="30" cy="58" r="3" fill="#ffb703"/>
-      <circle cx="40" cy="58" r="3" fill="#38b000"/>
+    inverter: `<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <!-- Solar panels left side -->
+      <rect x="2" y="8" width="24" height="16" rx="2" fill="#0a1018" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="10" y1="8" x2="10" y2="24" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="18" y1="8" x2="18" y2="24" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="2" y1="14" x2="26" y2="14" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="2" y1="19" x2="26" y2="19" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <rect x="2" y="28" width="24" height="16" rx="2" fill="#0a1018" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="10" y1="28" x2="10" y2="44" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="18" y1="28" x2="18" y2="44" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="2" y1="34" x2="26" y2="34" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="2" y1="38" x2="26" y2="38" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <!-- DC feeder lines to inverter -->
+      <line x1="26" y1="15" x2="40" y2="30" stroke="#ffb703" stroke-width="2"/>
+      <line x1="26" y1="36" x2="40" y2="38" stroke="#ffb703" stroke-width="2"/>
+      <!-- Ground fault flash on feeder -->
+      <circle cx="34" cy="24" r="5" fill="#ef233c" opacity="0.95"/>
+      <line x1="31" y1="21" x2="37" y2="27" stroke="#fff" stroke-width="1.5"/>
+      <line x1="37" y1="21" x2="31" y2="27" stroke="#fff" stroke-width="1.5"/>
+      <!-- Inverter chassis -->
+      <rect x="40" y="12" width="62" height="60" rx="4" fill="#0e1520" stroke="#00b4d8" stroke-width="2"/>
+      <!-- Fault display screen -->
+      <rect x="46" y="18" width="38" height="28" rx="2" fill="#0d0508" stroke="#ef233c" stroke-width="1.5"/>
+      <rect x="49" y="21" width="32" height="6" rx="1" fill="#ef233c" opacity="0.9"/>
+      <polyline points="48,38 52,32 55,43 58,32 62,43 65,38 82,38" fill="none" stroke="#ef233c" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Ground fault relay box -->
+      <rect x="46" y="50" width="38" height="16" rx="2" fill="#1a0505" stroke="#ef233c" stroke-width="1.2"/>
+      <rect x="50" y="53" width="10" height="2" rx="0.5" fill="#ef233c"/>
+      <rect x="50" y="57" width="8" height="2" rx="0.5" fill="#ef233c"/>
+      <rect x="50" y="61" width="10" height="2" rx="0.5" fill="#ef233c"/>
+      <polygon points="66,51 62,59 65,59 61,64 70,56 67,56" fill="#ef233c"/>
+      <!-- Status LEDs -->
+      <circle cx="90" cy="25" r="4" fill="#ef233c"/>
+      <circle cx="90" cy="37" r="4" fill="#300505" stroke="#ef233c" stroke-width="1"/>
+      <circle cx="90" cy="49" r="4" fill="#051a05" stroke="#38b000" stroke-width="1"/>
+      <!-- AC output lines -->
+      <line x1="102" y1="28" x2="116" y2="22" stroke="#38b000" stroke-width="1.5"/>
+      <line x1="102" y1="36" x2="116" y2="36" stroke="#ef233c" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <line x1="102" y1="44" x2="116" y2="50" stroke="#38b000" stroke-width="1.5"/>
+      <rect x="116" y="20" width="12" height="34" rx="2" fill="#0e1520" stroke="#00b4d8" stroke-width="1"/>
+      <line x1="119" y1="25" x2="125" y2="25" stroke="#38b000" stroke-width="1.5"/>
+      <line x1="119" y1="36" x2="125" y2="36" stroke="#ef233c" stroke-width="1.5"/>
+      <line x1="119" y1="47" x2="125" y2="47" stroke="#38b000" stroke-width="1.5"/>
+      <!-- Earth ground symbol with fault -->
+      <line x1="62" y1="72" x2="62" y2="82" stroke="#ef233c" stroke-width="2"/>
+      <line x1="54" y1="82" x2="70" y2="82" stroke="#ef233c" stroke-width="2"/>
+      <line x1="57" y1="86" x2="67" y2="86" stroke="#ef233c" stroke-width="1.5"/>
+      <line x1="60" y1="89" x2="64" y2="89" stroke="#ef233c" stroke-width="1"/>
+      <polygon points="55,73 69,73 62,64" fill="#ef233c" opacity="0.85"/>
+      <line x1="62" y1="67" x2="62" y2="70" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="62" cy="72" r="0.8" fill="#fff"/>
+    </svg>`,
+    solar: `<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <rect x="2" y="8" width="24" height="16" rx="2" fill="#0a1018" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="10" y1="8" x2="10" y2="24" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="18" y1="8" x2="18" y2="24" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="2" y1="14" x2="26" y2="14" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="2" y1="19" x2="26" y2="19" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <rect x="2" y="28" width="24" height="16" rx="2" fill="#0a1018" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="10" y1="28" x2="10" y2="44" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="18" y1="28" x2="18" y2="44" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="2" y1="34" x2="26" y2="34" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="2" y1="38" x2="26" y2="38" stroke="#00b4d8" stroke-width="0.7" opacity="0.6"/>
+      <line x1="26" y1="15" x2="40" y2="30" stroke="#ffb703" stroke-width="2"/>
+      <line x1="26" y1="36" x2="40" y2="38" stroke="#ffb703" stroke-width="2"/>
+      <circle cx="34" cy="24" r="5" fill="#ef233c" opacity="0.95"/>
+      <line x1="31" y1="21" x2="37" y2="27" stroke="#fff" stroke-width="1.5"/>
+      <line x1="37" y1="21" x2="31" y2="27" stroke="#fff" stroke-width="1.5"/>
+      <rect x="40" y="12" width="62" height="60" rx="4" fill="#0e1520" stroke="#00b4d8" stroke-width="2"/>
+      <rect x="46" y="18" width="38" height="28" rx="2" fill="#0d0508" stroke="#ef233c" stroke-width="1.5"/>
+      <rect x="49" y="21" width="32" height="6" rx="1" fill="#ef233c" opacity="0.9"/>
+      <polyline points="48,38 52,32 55,43 58,32 62,43 65,38 82,38" fill="none" stroke="#ef233c" stroke-width="1.5" stroke-linejoin="round"/>
+      <rect x="46" y="50" width="38" height="16" rx="2" fill="#1a0505" stroke="#ef233c" stroke-width="1.2"/>
+      <rect x="50" y="53" width="10" height="2" rx="0.5" fill="#ef233c"/>
+      <rect x="50" y="57" width="8" height="2" rx="0.5" fill="#ef233c"/>
+      <rect x="50" y="61" width="10" height="2" rx="0.5" fill="#ef233c"/>
+      <polygon points="66,51 62,59 65,59 61,64 70,56 67,56" fill="#ef233c"/>
+      <circle cx="90" cy="25" r="4" fill="#ef233c"/>
+      <circle cx="90" cy="37" r="4" fill="#300505" stroke="#ef233c" stroke-width="1"/>
+      <circle cx="90" cy="49" r="4" fill="#051a05" stroke="#38b000" stroke-width="1"/>
+      <line x1="102" y1="28" x2="116" y2="22" stroke="#38b000" stroke-width="1.5"/>
+      <line x1="102" y1="36" x2="116" y2="36" stroke="#ef233c" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <line x1="102" y1="44" x2="116" y2="50" stroke="#38b000" stroke-width="1.5"/>
+      <rect x="116" y="20" width="12" height="34" rx="2" fill="#0e1520" stroke="#00b4d8" stroke-width="1"/>
+      <line x1="119" y1="25" x2="125" y2="25" stroke="#38b000" stroke-width="1.5"/>
+      <line x1="119" y1="36" x2="125" y2="36" stroke="#ef233c" stroke-width="1.5"/>
+      <line x1="119" y1="47" x2="125" y2="47" stroke="#38b000" stroke-width="1.5"/>
+      <line x1="62" y1="72" x2="62" y2="82" stroke="#ef233c" stroke-width="2"/>
+      <line x1="54" y1="82" x2="70" y2="82" stroke="#ef233c" stroke-width="2"/>
+      <line x1="57" y1="86" x2="67" y2="86" stroke="#ef233c" stroke-width="1.5"/>
+      <line x1="60" y1="89" x2="64" y2="89" stroke="#ef233c" stroke-width="1"/>
+      <polygon points="55,73 69,73 62,64" fill="#ef233c" opacity="0.85"/>
+      <line x1="62" y1="67" x2="62" y2="70" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="62" cy="72" r="0.8" fill="#fff"/>
     </svg>`,
     cable: `<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
       <rect x="6" y="32" width="20" height="16" rx="3" fill="#0e1520" stroke="#00b4d8" stroke-width="2"/>
