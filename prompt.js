@@ -16,7 +16,7 @@ You must reply exclusively with a valid JSON object matching this exact structur
     "alert": "The hardware alarm indicator message (e.g., VOLTAGE DROP DETECTED)"
   },
   "equipment_name": "The specific hardware name at fault (e.g., Cisco 24-Port Gigabit Switch)",
-  "equipment_illustration_svg": "A string containing a clean, valid, professional inline HTML SVG icon representing the equipment item. Use viewBox='0 0 100 100'. Keep shapes minimalist and stylized. Use fills like #00b4d8 for normal parts and #ef233c for the faulted component. No external links or scripts. Output only the raw <svg>...</svg> tag.",
+  "equipment_category": "Pick the single word from this list that best describes the faulted equipment — switch | router | motor | breaker | server | amplifier | hvac | battery | transformer | panel | generator | pump | inverter | cable. Choose the closest match.",
   "equipment_status": "🚨 FAULTED",
   "equipment_status_type": "critical",
   "equipment_reading": "A clear, visual summary sentence of what the machine is physically doing right now based on the course manual parameters.",
