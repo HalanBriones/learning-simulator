@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Interactive Troubleshooting Simulator</title>
     <link rel="stylesheet" href="style.css" />
-
   </head>
   <body>
     <div id="setup-screen" class="container">
@@ -73,9 +72,52 @@
             <p id="narrative-text">Analyzing the environment...</p>
           </div>
 
-          <div id="map-panel" class="card">
-            <h2>Live Diagnostic Status Matrix</h2>
-            <div id="mermaid-diagram"></div>
+          <div id="equipment-panel" class="card" style="text-align: center">
+            <h2>Active Equipment Inspection Bay</h2>
+            <div
+              style="
+                position: relative;
+                display: inline-block;
+                width: 100%;
+                max-height: 280px;
+                overflow: hidden;
+                border-radius: 8px;
+                margin-bottom: 15px;
+                background: #0e131b;
+              "
+            >
+              <img
+                id="equipment-photo"
+                src="https://images.unsplash.com/photo-1544256718-3bcf237f3974?w=500"
+                alt="Equipment View"
+                style="width: 100%; height: auto; object-fit: cover"
+              />
+              <span
+                id="equipment-badge"
+                style="
+                  position: absolute;
+                  top: 12px;
+                  right: 12px;
+                  padding: 6px 12px;
+                  border-radius: 20px;
+                  font-weight: bold;
+                  font-size: 0.8rem;
+                  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+                "
+                >SYSTEM BOOT</span
+              >
+            </div>
+            <div
+              id="equipment-specs"
+              style="
+                font-size: 0.95rem;
+                color: var(--text-muted);
+                text-align: left;
+                line-height: 1.5;
+              "
+            >
+              Select a training course to inspect hardware components.
+            </div>
           </div>
         </div>
 
@@ -85,7 +127,7 @@
             <div id="gauges-container"></div>
           </div>
 
-          <div id="feedback-panel" class="card" style="display:none;">
+          <div id="feedback-panel" class="card" style="display: none">
             <h2>⚡ Last Action Feedback</h2>
             <p id="feedback-text"></p>
           </div>

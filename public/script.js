@@ -59,9 +59,9 @@ function updateDashboard(data) {
   const feedbackText = document.getElementById("feedback-text");
   if (data.action_feedback) {
     feedbackText.innerText = data.action_feedback;
-    feedbackPanel.style.display = "block";
+    if (feedbackPanel) feedbackPanel.style.display = "block";
   } else {
-    feedbackPanel.style.display = "none";
+    if (feedbackPanel) feedbackPanel.style.display = "none";
   }
 
   let systemThreatStatus = "optimal";
@@ -71,17 +71,19 @@ function updateDashboard(data) {
   data.visual_elements.forEach((metric) => {
     if (metric.status === "critical") systemThreatStatus = "critical";
 
-    const statusColor = metric.status === "critical"
-      ? "var(--status-critical)"
-      : metric.status === "warning"
-        ? "var(--accent-amber)"
-        : "var(--status-optimal)";
+    const statusColor =
+      metric.status === "critical"
+        ? "var(--status-critical)"
+        : metric.status === "warning"
+          ? "var(--accent-amber)"
+          : "var(--status-optimal)";
 
-    const statusLabel = metric.status === "critical"
-      ? "CRITICAL"
-      : metric.status === "warning"
-        ? "WARNING"
-        : "OPTIMAL";
+    const statusLabel =
+      metric.status === "critical"
+        ? "CRITICAL"
+        : metric.status === "warning"
+          ? "WARNING"
+          : "OPTIMAL";
 
     const val = parseFloat(metric.value) ?? 0;
     const max = parseFloat(metric.max) || 100;
@@ -135,32 +137,30 @@ function updateDashboard(data) {
     });
   }
 
-  // INTEGRATED: Parses raw table text into clean, perfectly aligned browser table rows
-  const diagramContainer = document.getElementById("mermaid-diagram");
-  let cleanMatrix = data.flow_diagram
-    .replace(/```mermaid/g, "")
-    .replace(/```/g, "")
-    .trim();
+  // NEW VISUAL CORE: Upgrades the panel with responsive imagery and clear status badges
+  const photoElement = document.getElementById("equipment-photo");
+  if (photoElement && data.equipment_keyword) {
+    const keyword = encodeURIComponent(data.equipment_keyword);
+    photoElement.src = `https://source.unsplash.com/500x300/?${keyword}&sig=${Math.floor(Math.random() * 10000)}`;
+  }
 
-  // Split raw incoming text into a row list, discarding line dividers
-  const lines = cleanMatrix.split('\n').filter(line => line.trim() !== '' && !line.includes(':---'));
-
-  let tableHTML = `<table style="width:100%; border-collapse: collapse; font-family:inherit; font-size:0.9rem; text-align:left; color:#e2e8f0;">`;
-
-  lines.forEach((line, index) => {
-    // Isolate cells by dividing strings at the pipe (|) markers
-    const columns = line.split('|').map(col => col.trim()).filter(col => col !== '');
-
-    if (columns.length > 0) {
-      // Bold headers uniquely, then trace subtle panel board grid-lines underneath entries
-      tableHTML += `<tr style="${index === 0 ? 'border-bottom:2px solid var(--accent-blue); color:var(--accent-amber); font-weight:bold;' : 'border-bottom:1px solid #1e2633;'}">`;
-      columns.forEach(cell => {
-        tableHTML += `<td style="padding:10px 8px;">${cell}</td>`;
-      });
-      tableHTML += `</tr>`;
+  const badge = document.getElementById("equipment-badge");
+  if (badge) {
+    badge.innerText = data.equipment_status || "UNKNOWN";
+    if (data.equipment_status_type === "critical") {
+      badge.style.background = "#ff4d4d";
+      badge.style.color = "#ffffff";
+    } else {
+      badge.style.background = "#2ecc71";
+      badge.style.color = "#ffffff";
     }
-  });
+  }
 
-  tableHTML += `</table>`;
-  diagramContainer.innerHTML = tableHTML;
+  const specsContainer = document.getElementById("equipment-specs");
+  if (specsContainer) {
+    specsContainer.innerHTML = `
+      <div style="margin-bottom: 6px;"><strong>Component Model:</strong> ${data.equipment_name || "Generic"}</div>
+      <div><strong>Active Terminal State:</strong> ${data.equipment_reading || "No readings available"}</div>
+    `;
+  }
 }

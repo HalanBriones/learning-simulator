@@ -132,7 +132,7 @@ header {
 }
 
 #narrative-panel { flex: 1; }
-#map-panel { flex: 1.5; background: #0e131b; }
+#equipment-panel { flex: 1.5; }
 
 /* Visual Telemetry Rack Components */
 .gauge-item {
