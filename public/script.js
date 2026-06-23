@@ -140,8 +140,8 @@ function updateDashboard(data) {
   // NEW VISUAL CORE: Upgrades the panel with responsive imagery and clear status badges
   const photoElement = document.getElementById("equipment-photo");
   if (photoElement && data.equipment_keyword) {
-    const keyword = encodeURIComponent(data.equipment_keyword);
-    photoElement.src = `https://loremflickr.com/500/180/${keyword}?lock=${Math.floor(Math.random() * 10000)}`;
+    const tags = data.equipment_keyword.split(",").map(t => encodeURIComponent(t.trim())).join(",");
+    photoElement.src = `https://loremflickr.com/500/400/${tags}?lock=${Math.floor(Math.random() * 10000)}`;
   }
 
   const badge = document.getElementById("equipment-badge");

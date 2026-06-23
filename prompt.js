@@ -16,7 +16,7 @@ You must reply exclusively with a valid JSON object matching this exact structur
     "alert": "The hardware alarm indicator message (e.g., VOLTAGE DROP DETECTED)"
   },
   "equipment_name": "The specific hardware name at fault (e.g., Cisco 24-Port Gigabit Switch)",
-  "equipment_keyword": "A single precise search word for the photo asset (e.g., router, motor, cable, battery)",
+  "equipment_keyword": "Two comma-separated Flickr photo search tags that visually match the specific equipment at fault. Use concrete, physical, hardware-specific nouns — NOT abstract concepts. Good examples: 'network,switch' | 'electric,motor' | 'circuit,breaker' | 'server,rack' | 'audio,amplifier' | 'hvac,compressor' | 'fiber,cable' | 'hydraulic,pump'. The tags must describe what the equipment physically LOOKS like so a photo search returns the right image.",
   "equipment_status": "🚨 FAULTED",
   "equipment_status_type": "critical",
   "equipment_reading": "A clear, visual summary sentence of what the machine is physically doing right now based on the course manual parameters.",
