@@ -414,6 +414,98 @@ function updateDashboard(data) {
       <circle cx="16" cy="40" r="2" fill="#38b000"/>
       <circle cx="104" cy="40" r="2" fill="#ef233c"/>
     </svg>`,
+    plc: `<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <rect x="8" y="10" width="40" height="60" rx="3" fill="#0e1520" stroke="#00b4d8" stroke-width="2"/>
+      <rect x="12" y="14" width="32" height="20" rx="2" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <rect x="16" y="18" width="24" height="12" rx="1" fill="#090d14" stroke="#00b4d8" stroke-width="0.8"/>
+      <circle cx="20" cy="23" r="2" fill="#38b000"/><circle cx="26" cy="23" r="2" fill="#ef233c"/><circle cx="32" cy="23" r="2" fill="#ffb703"/>
+      <rect x="12" y="38" width="14" height="26" rx="1" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <rect x="14" y="41" width="10" height="2" rx="0.5" fill="#38b000"/>
+      <rect x="14" y="45" width="10" height="2" rx="0.5" fill="#38b000"/>
+      <rect x="14" y="49" width="10" height="2" rx="0.5" fill="#ef233c"/>
+      <rect x="14" y="53" width="10" height="2" rx="0.5" fill="#ef233c"/>
+      <rect x="14" y="57" width="10" height="2" rx="0.5" fill="#38b000"/>
+      <rect x="30" y="38" width="14" height="26" rx="1" fill="#151a22" stroke="#ef233c" stroke-width="1"/>
+      <rect x="32" y="41" width="10" height="2" rx="0.5" fill="#ef233c"/>
+      <rect x="32" y="45" width="10" height="2" rx="0.5" fill="#ef233c"/>
+      <rect x="32" y="49" width="10" height="2" rx="0.5" fill="#ef233c"/>
+      <rect x="32" y="53" width="10" height="2" rx="0.5" fill="#ffb703"/>
+      <rect x="32" y="57" width="10" height="2" rx="0.5" fill="#38b000"/>
+      <rect x="52" y="10" width="60" height="60" rx="3" fill="#0e1520" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="52" y1="25" x2="112" y2="25" stroke="#00b4d8" stroke-width="0.8" opacity="0.4"/>
+      <line x1="52" y1="40" x2="112" y2="40" stroke="#00b4d8" stroke-width="0.8" opacity="0.4"/>
+      <line x1="52" y1="55" x2="112" y2="55" stroke="#00b4d8" stroke-width="0.8" opacity="0.4"/>
+      <rect x="58" y="16" width="46" height="6" rx="1" fill="#151a22" stroke="#00b4d8" stroke-width="0.8"/>
+      <rect x="58" y="31" width="46" height="6" rx="1" fill="#151a22" stroke="#ef233c" stroke-width="0.8"/>
+      <rect x="58" y="46" width="46" height="6" rx="1" fill="#151a22" stroke="#00b4d8" stroke-width="0.8"/>
+      <circle cx="107" cy="19" r="2" fill="#38b000"/><circle cx="107" cy="34" r="2" fill="#ef233c"/><circle cx="107" cy="49" r="2" fill="#38b000"/>
+    </svg>`,
+    vfd: `<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <rect x="8" y="6" width="104" height="68" rx="4" fill="#0e1520" stroke="#00b4d8" stroke-width="2"/>
+      <rect x="16" y="12" width="52" height="30" rx="2" fill="#090d14" stroke="#00b4d8" stroke-width="1"/>
+      <polyline points="20,34 24,20 28,38 33,20 37,38 42,20 46,38 50,22 54,34 64,34" fill="none" stroke="#ef233c" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="16" y1="27" x2="68" y2="27" stroke="#00b4d8" stroke-width="0.5" opacity="0.3"/>
+      <rect x="20" y="14" width="44" height="5" rx="1" fill="#151a22"/>
+      <rect x="22" y="15" width="30" height="3" rx="0.5" fill="#ef233c" opacity="0.7"/>
+      <rect x="74" y="12" width="30" height="30" rx="2" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <circle cx="84" cy="22" r="6" fill="#0e1520" stroke="#00b4d8" stroke-width="1.5"/><circle cx="84" cy="22" r="2" fill="#00b4d8"/>
+      <circle cx="100" cy="22" r="6" fill="#0e1520" stroke="#ffb703" stroke-width="1.5"/><circle cx="100" cy="22" r="2" fill="#ffb703"/>
+      <rect x="78" y="32" width="22" height="6" rx="1" fill="#0e1520" stroke="#ef233c" stroke-width="1"/>
+      <rect x="16" y="48" width="88" height="18" rx="2" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <line x1="32" y1="48" x2="32" y2="66" stroke="#00b4d8" stroke-width="0.8" opacity="0.4"/>
+      <line x1="48" y1="48" x2="48" y2="66" stroke="#00b4d8" stroke-width="0.8" opacity="0.4"/>
+      <line x1="64" y1="48" x2="64" y2="66" stroke="#00b4d8" stroke-width="0.8" opacity="0.4"/>
+      <line x1="80" y1="48" x2="80" y2="66" stroke="#00b4d8" stroke-width="0.8" opacity="0.4"/>
+      <circle cx="24" cy="57" r="3" fill="#0e1520" stroke="#00b4d8" stroke-width="1.5"/>
+      <circle cx="40" cy="57" r="3" fill="#0e1520" stroke="#00b4d8" stroke-width="1.5"/>
+      <circle cx="56" cy="57" r="3" fill="#0e1520" stroke="#ef233c" stroke-width="1.5"/>
+      <circle cx="72" cy="57" r="3" fill="#0e1520" stroke="#ef233c" stroke-width="1.5"/>
+      <circle cx="88" cy="57" r="3" fill="#0e1520" stroke="#00b4d8" stroke-width="1.5"/>
+      <circle cx="100" cy="57" r="3" fill="#ef233c"/>
+    </svg>`,
+    sensor: `<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <rect x="50" y="6" width="20" height="44" rx="4" fill="#0e1520" stroke="#00b4d8" stroke-width="2"/>
+      <polygon points="50,50 70,50 60,64" fill="#0e1520" stroke="#00b4d8" stroke-width="1.5"/>
+      <circle cx="60" cy="62" r="3" fill="#ef233c"/>
+      <circle cx="60" cy="20" r="8" fill="#151a22" stroke="#ef233c" stroke-width="1.5"/>
+      <circle cx="60" cy="20" r="4" fill="#0e1520" stroke="#00b4d8" stroke-width="1"/>
+      <circle cx="60" cy="20" r="1.5" fill="#ef233c"/>
+      <line x1="50" y1="35" x2="14" y2="35" stroke="#00b4d8" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="6" y="22" width="26" height="26" rx="3" fill="#151a22" stroke="#00b4d8" stroke-width="1.5"/>
+      <rect x="10" y="26" width="18" height="14" rx="1" fill="#090d14" stroke="#00b4d8" stroke-width="0.8"/>
+      <circle cx="15" cy="33" r="2" fill="#38b000"/><circle cx="22" cy="33" r="2" fill="#ef233c"/>
+      <rect x="80" y="16" width="34" height="22" rx="2" fill="#090d14" stroke="#00b4d8" stroke-width="1.5"/>
+      <rect x="84" y="30" width="4" height="6" rx="0.5" fill="#38b000"/>
+      <rect x="90" y="25" width="4" height="11" rx="0.5" fill="#38b000"/>
+      <rect x="96" y="21" width="4" height="15" rx="0.5" fill="#ffb703"/>
+      <rect x="102" y="18" width="4" height="18" rx="0.5" fill="#ef233c"/>
+      <path d="M70 30 Q76 30 80 28" fill="none" stroke="#00b4d8" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`,
+    relay: `<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <rect x="20" y="16" width="80" height="48" rx="4" fill="#0e1520" stroke="#00b4d8" stroke-width="2"/>
+      <rect x="26" y="24" width="30" height="32" rx="2" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <line x1="30" y1="30" x2="52" y2="30" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="30" y1="35" x2="52" y2="35" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="30" y1="40" x2="52" y2="40" stroke="#ef233c" stroke-width="1.5"/>
+      <line x1="30" y1="45" x2="52" y2="45" stroke="#ef233c" stroke-width="1.5"/>
+      <line x1="30" y1="50" x2="52" y2="50" stroke="#00b4d8" stroke-width="1.5"/>
+      <rect x="56" y="26" width="4" height="36" rx="1" fill="#00b4d8"/>
+      <rect x="64" y="24" width="30" height="32" rx="2" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <line x1="68" y1="34" x2="78" y2="34" stroke="#38b000" stroke-width="2"/>
+      <line x1="78" y1="34" x2="86" y2="30" stroke="#ef233c" stroke-width="2"/>
+      <circle cx="87" cy="29" r="2" fill="#ef233c"/>
+      <line x1="68" y1="46" x2="78" y2="46" stroke="#38b000" stroke-width="2"/>
+      <line x1="80" y1="46" x2="90" y2="46" stroke="#38b000" stroke-width="2"/>
+      <rect x="8" y="28" width="12" height="6" rx="1" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <rect x="8" y="42" width="12" height="6" rx="1" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <rect x="100" y="28" width="12" height="6" rx="1" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <rect x="100" y="42" width="12" height="6" rx="1" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
+      <line x1="20" y1="31" x2="8" y2="31" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="20" y1="45" x2="8" y2="45" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="94" y1="31" x2="100" y2="31" stroke="#00b4d8" stroke-width="1.5"/>
+      <line x1="94" y1="45" x2="100" y2="45" stroke="#00b4d8" stroke-width="1.5"/>
+      <circle cx="56" cy="26" r="3" fill="#ef233c"/>
+    </svg>`,
     default: `<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
       <rect x="16" y="16" width="88" height="48" rx="6" fill="#0e1520" stroke="#00b4d8" stroke-width="2"/>
       <rect x="24" y="24" width="30" height="32" rx="3" fill="#151a22" stroke="#00b4d8" stroke-width="1"/>
@@ -432,6 +524,14 @@ function updateDashboard(data) {
   if (illustrationBox) {
     const cat = (data.equipment_category || "default").toLowerCase().trim();
     illustrationBox.innerHTML = EQUIPMENT_SVG[cat] || EQUIPMENT_SVG.default;
+  }
+
+  const faultOverlay = document.getElementById("fault-label-overlay");
+  if (faultOverlay && data.fault_label) {
+    faultOverlay.innerText = data.fault_label;
+    faultOverlay.style.display = "block";
+  } else if (faultOverlay) {
+    faultOverlay.style.display = "none";
   }
 
   // Renders the floating status badge parameters safely
