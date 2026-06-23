@@ -1,5 +1,3 @@
-let _currentPhotoKeyword = null;
-
 async function initSimulation() {
   const content = document.getElementById("course-content").value.trim();
   if (!content)
@@ -139,14 +137,14 @@ function updateDashboard(data) {
     });
   }
 
-  // Only swap the photo when the equipment keyword actually changes (not on every action)
-  const photoElement = document.getElementById("equipment-photo");
-  if (photoElement && data.equipment_keyword && data.equipment_keyword !== _currentPhotoKeyword) {
-    _currentPhotoKeyword = data.equipment_keyword;
-    const tags = data.equipment_keyword.split(",").map(t => encodeURIComponent(t.trim())).join(",");
-    photoElement.src = `https://loremflickr.com/500/400/${tags}?lock=${Math.floor(Math.random() * 10000)}`;
+  // INTEGRATED OPTION 1 CORE: Renders safe, free AI-programmed custom vector illustrations
+  const illustrationBox = document.getElementById("illustration-container");
+  if (illustrationBox && data.equipment_illustration_svg) {
+    // Inject the inline vector graphic shapes directly into the inner dashboard box
+    illustrationBox.innerHTML = data.equipment_illustration_svg;
   }
 
+  // Renders the floating status badge parameters safely
   const badge = document.getElementById("equipment-badge");
   if (badge) {
     badge.innerText = data.equipment_status || "UNKNOWN";
@@ -159,4 +157,12 @@ function updateDashboard(data) {
     }
   }
 
+  // Renders the equipment technical specifications right below the illustration box
+  const specsContainer = document.getElementById("equipment-specs");
+  if (specsContainer) {
+    specsContainer.innerHTML = `
+      <div style="margin-bottom: 6px;"><strong>Component Model:</strong> ${data.equipment_name || "Generic"}</div>
+      <div><strong>Active Terminal State:</strong> ${data.equipment_reading || "No readings available"}</div>
+    `;
+  }
 }
