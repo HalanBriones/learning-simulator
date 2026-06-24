@@ -533,17 +533,39 @@ function updateDashboard(data) {
     });
   }
 
-  // Resolve equipment category → correct SVG illustration
+  // Illustration: DALL-E custom image → pre-generated category PNG → SVG fallback
   const illustrationBox = document.getElementById("illustration-container");
   if (illustrationBox) {
-    const raw = (data.equipment_category || "").toLowerCase().trim();
-    const knownKeys = Object.keys(EQUIPMENT_SVG);
-    const resolved = EQUIPMENT_SVG[raw]
-      ? raw
-      : CATEGORY_ALIASES[raw]
-      ?? knownKeys.find(k => raw.includes(k))
-      ?? "default";
-    illustrationBox.innerHTML = EQUIPMENT_SVG[resolved] || EQUIPMENT_SVG.default;
+    if (data.simulation_image_url) {
+      // Custom AI-generated image from this exact scenario
+      illustrationBox.innerHTML = `<img
+        src="${data.simulation_image_url}"
+        alt="Scenario Illustration"
+        style="width:100%;height:100%;object-fit:cover;border-radius:4px;display:block;"
+        onerror="this.style.display='none'"
+      />`;
+    } else {
+      // Pre-generated category illustration as fallback
+      const raw = (data.equipment_category || "").toLowerCase().trim();
+      const knownKeys = Object.keys(EQUIPMENT_SVG);
+      const resolved = EQUIPMENT_SVG[raw]
+        ? raw
+        : CATEGORY_ALIASES[raw]
+        ?? knownKeys.find(k => raw.includes(k))
+        ?? "default";
+      const catImg = new Image();
+      catImg.onload = () => {
+        illustrationBox.innerHTML = `<img
+          src="/illustrations/${resolved}.png"
+          alt="Equipment Illustration"
+          style="width:100%;height:100%;object-fit:cover;border-radius:4px;display:block;"
+        />`;
+      };
+      catImg.onerror = () => {
+        illustrationBox.innerHTML = EQUIPMENT_SVG[resolved] || EQUIPMENT_SVG.default;
+      };
+      catImg.src = `/illustrations/${resolved}.png`;
+    }
   }
 
   // Fault label overlay badge
