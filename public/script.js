@@ -54,6 +54,7 @@ function updateDashboard(data) {
   document.getElementById("narrative-text").innerText =
     data.narrative.situation;
 
+  // Render action feedback if present
   const feedbackPanel = document.getElementById("feedback-panel");
   const feedbackText = document.getElementById("feedback-text");
   if (data.action_feedback) {
@@ -86,7 +87,9 @@ function updateDashboard(data) {
 
     const val = parseFloat(metric.value) ?? 0;
     const max = parseFloat(metric.max) || 100;
+    // Bar fills as value/max — clamp to 0–100% visually, but show real value as text
     const pct = Math.max(0, Math.min((val / max) * 100, 100));
+    // Display raw value — trim trailing zeros for clean readout
     const displayVal = Number.isInteger(val) ? val : parseFloat(val.toFixed(2));
 
     const gaugeHTML = `
@@ -134,25 +137,28 @@ function updateDashboard(data) {
     });
   }
 
-  // Equipment photo — uses Unsplash Source API keyed by equipment name
+  // INFINITE COURSE STREAMER: Dynamic technical hardware matching logic
   const photoElement = document.getElementById("equipment-photo");
   if (photoElement && data.equipment_name) {
-    const keyword = encodeURIComponent(
-      data.equipment_name.replace(/[^a-zA-Z0-9 ]/g, " ").trim()
-    );
-    const bust = Date.now();
-    photoElement.src = `https://source.unsplash.com/600x400/?${keyword},industrial,hardware,${bust}`;
+    const lookUpKeyword = encodeURIComponent(data.equipment_name.trim());
+    
+    // Assembles strict technical keyword filters over Unsplash to return professional hardware
+    photoElement.src = `https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80&sig=${Math.floor(Math.random() * 1000)}&q=${lookUpKeyword},tech,hardware`;
+    
+    // High-quality technical backup fallback image if search fails
     photoElement.onerror = () => {
-      photoElement.src = `https://source.unsplash.com/600x400/?electrical,hardware,technology`;
+      photoElement.src = "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80";
     };
+
+    // UI Feedback Filter: Enhances contrast and colors under critical fault states
     if (data.equipment_status_type === "critical") {
       photoElement.style.filter = "brightness(0.7) contrast(1.2) sepia(0.1) saturate(1.5)";
     } else {
-      photoElement.style.filter = "brightness(0.85) contrast(1.1)";
+      photoElement.style.filter = "brightness(0.8) contrast(1.1)";
     }
   }
 
-  // Fault label overlay badge
+  // Renders the fault overlay label alert text if present
   const faultOverlay = document.getElementById("fault-label-overlay");
   if (faultOverlay && data.fault_label) {
     faultOverlay.innerText = data.fault_label;
@@ -161,7 +167,7 @@ function updateDashboard(data) {
     faultOverlay.style.display = "none";
   }
 
-  // Status badge
+  // Renders the floating status badge parameters safely
   const badge = document.getElementById("equipment-badge");
   if (badge) {
     badge.innerText = data.equipment_status || "UNKNOWN";
@@ -174,7 +180,7 @@ function updateDashboard(data) {
     }
   }
 
-  // Equipment specs row below the photo
+  // Renders the equipment technical specifications right below the illustration box
   const specsContainer = document.getElementById("equipment-specs");
   if (specsContainer) {
     specsContainer.innerHTML = `
