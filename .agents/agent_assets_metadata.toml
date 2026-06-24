@@ -1,0 +1,122 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "32On4XVa5d5T3f74Gbubv"
+uri = "file://public/illustrations/switch.png"
+type = "image"
+title = "network switch fault"
+
+[[generated]]
+id = "E5xoYJsgJp-RAmtJYo-73"
+uri = "file://public/illustrations/router.png"
+type = "image"
+title = "router fault"
+
+[[generated]]
+id = "JAz2Y8LEkpskSQorJ0WeF"
+uri = "file://public/illustrations/motor.png"
+type = "image"
+title = "electric motor fault"
+
+[[generated]]
+id = "wdV5vtfwMzLqVmMpyPhdN"
+uri = "file://public/illustrations/breaker.png"
+type = "image"
+title = "circuit breaker fault"
+
+[[generated]]
+id = "RBF9LfbW3LGe0xaP1hfxC"
+uri = "file://public/illustrations/server.png"
+type = "image"
+title = "server fault"
+
+[[generated]]
+id = "Ky0PpFLV1Yz_LkBLEzhMp"
+uri = "file://public/illustrations/amplifier.png"
+type = "image"
+title = "amplifier fault"
+
+[[generated]]
+id = "zt0v5C2_Ln3VaGA69Aepl"
+uri = "file://public/illustrations/hvac.png"
+type = "image"
+title = "hvac fault"
+
+[[generated]]
+id = "uXDn_FzHYjMC8Z3j6U2ho"
+uri = "file://public/illustrations/battery.png"
+type = "image"
+title = "battery bank fault"
+
+[[generated]]
+id = "GoZT4z9Cr6ZMfL2xEh8EO"
+uri = "file://public/illustrations/transformer.png"
+type = "image"
+title = "transformer fault"
+
+[[generated]]
+id = "K7SCNZFXRBe3rT-A1GD1P"
+uri = "file://public/illustrations/panel.png"
+type = "image"
+title = "distribution panel fault"
+
+[[generated]]
+id = "4rketp8NDsesxyG0Ct55i"
+uri = "file://public/illustrations/generator.png"
+type = "image"
+title = "generator fault"
+
+[[generated]]
+id = "0Qp86zpNAunwY2b8S8sXh"
+uri = "file://public/illustrations/pump.png"
+type = "image"
+title = "centrifugal pump fault"
+
+[[generated]]
+id = "hjgZNC9BGsITHtdV79-j-"
+uri = "file://public/illustrations/inverter.png"
+type = "image"
+title = "power inverter fault"
+
+[[generated]]
+id = "rRJrpOX0SCoL9ge7RJ3s5"
+uri = "file://public/illustrations/solar.png"
+type = "image"
+title = "solar inverter fault"
+
+[[generated]]
+id = "zv1egRHjn90fOtmWZo6Uz"
+uri = "file://public/illustrations/cable.png"
+type = "image"
+title = "cable fault"
+
+[[generated]]
+id = "S7QmCAmXOzXMk4zuQuikW"
+uri = "file://public/illustrations/plc.png"
+type = "image"
+title = "plc fault"
+
+[[generated]]
+id = "GT_uLnw7mudOg8b562aJ3"
+uri = "file://public/illustrations/vfd.png"
+type = "image"
+title = "vfd fault"
+
+[[generated]]
+id = "bX7kOwDNFAPGRMOvN-Fxt"
+uri = "file://public/illustrations/sensor.png"
+type = "image"
+title = "industrial sensor fault"
+
+[[generated]]
+id = "tfIRWCA5PHTK_mSIpaTyE"
+uri = "file://public/illustrations/relay.png"
+type = "image"
+title = "relay fault"
+
+[[generated]]
+id = "nybLejSvECzdKL3FnanHA"
+uri = "file://public/illustrations/default.png"
+type = "image"
+title = "generic equipment fault"
