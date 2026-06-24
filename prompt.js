@@ -15,8 +15,7 @@ You must reply exclusively with a valid JSON object matching this exact structur
     "situation": "Your invented breakdown scenario. Explain the symptoms the technician is experiencing based on your created fault.",
     "alert": "The hardware alarm indicator message (e.g., VOLTAGE DROP DETECTED)"
   },
-  "equipment_name": "The specific hardware name at fault (e.g., Cisco 24-Port Gigabit Switch)",
-  "equipment_category": "You MUST output EXACTLY ONE word from this list, copied exactly as written, with no other words: switch, router, motor, breaker, server, amplifier, hvac, battery, transformer, panel, generator, pump, inverter, solar, cable, plc, vfd, sensor, relay. Rules: use 'solar' for solar panels or grid-tied PV inverters. Use 'breaker' for any circuit breaker or electrical panel fault. Use 'hvac' for any air conditioning or refrigeration fault. Use 'switch' for any network switch, hub, or LAN device. Output the single word only.",
+  "equipment_name": "The specific hardware name at fault (e.g., High-Voltage Lithium-Ion Battery Pack, Fiber Optic Transceiver, Hydroelectric Turbine Valve). Keep this to 2-4 clean words maximum so the visual search engine can query it accurately.",
   "fault_label": "2-4 uppercase words naming the exact active fault on this equipment (e.g., GROUND FAULT, PHASE IMBALANCE, WINDING OPEN, BEARING SEIZURE, PACKET LOSS, ISOLATION FAILURE, OVERVOLTAGE TRIP, THERMAL RUNAWAY). Must describe THIS specific crisis, not the equipment type.",
   "equipment_status": "🚨 FAULTED",
   "equipment_status_type": "critical",
