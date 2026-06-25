@@ -4,7 +4,7 @@ async function initSimulation() {
     return alert("Please input your technical scenario manual text block!");
 
   const startBtn = document.getElementById("start-btn");
-  startBtn.innerText = "METERING DISPATCH LOOP...";
+  startBtn.innerText = "Setting up your scenario…";
   startBtn.disabled = true;
 
   try {
@@ -448,8 +448,7 @@ const CATEGORY_ALIASES = {
 };
 
 function updateDashboard(data) {
-  document.getElementById("phase-title").innerText =
-    `ZONE: ${data.current_phase}`;
+  document.getElementById("phase-title").innerText = data.current_phase || "";
   const narrativeMeta = [
     data.equipment_name ? `<strong>Component:</strong> ${data.equipment_name}` : "",
     data.equipment_reading ? `<strong>State:</strong> ${data.equipment_reading}` : "",
@@ -513,12 +512,12 @@ function updateDashboard(data) {
 
   const beacon = document.getElementById("master-beacon");
   if (systemThreatStatus === "critical") {
-    beacon.innerText = data.narrative.alert || "SYS FAULT DETECTED";
+    beacon.innerText = data.narrative.alert || "Issue detected";
     beacon.style.borderColor = "var(--status-critical)";
     beacon.style.color = "var(--status-critical)";
-    beacon.style.background = "rgba(239, 35, 60, 0.15)";
+    beacon.style.background = "rgba(247, 37, 133, 0.1)";
   } else {
-    beacon.innerText = "ALL LINES CLEAR";
+    beacon.innerText = "All clear";
     beacon.style.borderColor = "var(--status-optimal)";
     beacon.style.color = "var(--status-optimal)";
     beacon.style.background = "rgba(56, 176, 0, 0.15)";
@@ -528,12 +527,12 @@ function updateDashboard(data) {
   actionsContainer.innerHTML = "";
 
   if (data.simulation_ended) {
-    actionsContainer.innerHTML = `<div style="grid-column: span 2; text-align:center; color: var(--accent-amber); font-weight:bold; font-size:1.2rem;">🛠️ RUN ANALYSIS COMPLETE. MAIN BREAKERS TRIPPED SECURELY.</div>`;
+    actionsContainer.innerHTML = `<div style="grid-column: span 2; text-align:center; color: var(--accent-amber); font-weight:600; font-size:1.1rem; padding: 12px 0;">✅ Simulation complete — great work!</div>`;
   } else {
     data.action_options.forEach((option) => {
       const btn = document.createElement("button");
       btn.className = "action-btn";
-      btn.innerText = `[CMD] > ${option.text}`;
+      btn.innerText = option.text;
       btn.onclick = () => submitAction(option.text);
       actionsContainer.appendChild(btn);
     });

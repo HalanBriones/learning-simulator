@@ -3,25 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Interactive Troubleshooting Simulator</title>
+    <title>Interactive Learning Simulator</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div id="setup-screen" class="container">
       <header>
-        <h1>Simulation Engine Setup</h1>
-        <p>
-          Paste your course material below to generate a real-world practice
-          environment.
-        </p>
+        <h1>Learning Simulator</h1>
+        <p>Paste your course material below and we'll create a real-world practice scenario tailored to what you're studying.</p>
       </header>
       <main>
         <textarea
           id="course-content"
-          placeholder="Example: Network routing basics: The IP protocol manages packet addressing..."
+          placeholder="Example: Network routing basics — the IP protocol manages packet addressing across interconnected networks..."
         ></textarea>
         <button id="start-btn" class="primary-btn" onclick="initSimulation()">
-          Launch Simulation
+          Start Simulation
         </button>
       </main>
     </div>
@@ -29,38 +26,17 @@
     <div id="dashboard-screen" class="container hidden">
       <header class="dashboard-header">
         <div>
-          <h1
-            style="
-              margin: 0;
-              font-size: 1.4rem;
-              color: var(--accent-blue);
-              font-family: inherit;
-            "
-          >
-            FIELD TRAINING RUN CONSOLE
-          </h1>
-          <span
-            id="phase-title"
-            style="font-size: 0.85rem; color: var(--text-muted)"
-            >ZONE: WAITING DISPATCH</span
-          >
+          <h1>Scenario Trainer</h1>
+          <span id="phase-title">Getting ready…</span>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 15px">
-          <div id="master-beacon" class="beacon-indicator">SYSTEM STANDBY</div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div id="master-beacon" class="beacon-indicator">Standby</div>
           <button
-            class="reset-btn"
+            class="reset-btn-styled"
             onclick="window.location.reload()"
-            style="
-              background: none;
-              border: 1px solid var(--border-glow);
-              color: var(--text-muted);
-              padding: 6px 12px;
-              cursor: pointer;
-              font-family: inherit;
-            "
           >
-            Reset Engine
+            New Simulation
           </button>
         </div>
       </header>
@@ -68,8 +44,8 @@
       <div class="grid-layout">
         <div class="column left-stack">
           <div id="narrative-panel" class="card">
-            <h2>Current Situation</h2>
-            <p id="narrative-text">Analyzing the environment...</p>
+            <h2>What's happening</h2>
+            <p id="narrative-text">Preparing your scenario…</p>
           </div>
 
           <div id="equipment-panel" class="card" style="display: flex; flex-direction: column;">
@@ -77,36 +53,37 @@
               style="
                 position: relative;
                 flex: 1;
-                border-radius: 8px;
-                background: #0e131b;
+                border-radius: 10px;
+                background: #0d1017;
                 overflow: hidden;
                 min-height: 0;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                border: 1px solid rgba(255, 255, 255, 0.02);
+                border: 1px solid rgba(255, 255, 255, 0.04);
               "
             >
               <div id="illustration-container" style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:20px;">
-                <svg viewBox="0 0 100 100" width="70" height="70" style="fill:var(--text-muted);opacity:0.4;"><rect x="20" y="20" width="60" height="60" rx="10"/><circle cx="50" cy="50" r="15" fill="#1b2431"/></svg>
+                <svg viewBox="0 0 100 100" width="60" height="60" style="fill:var(--text-muted);opacity:0.25;"><rect x="20" y="20" width="60" height="60" rx="10"/><circle cx="50" cy="50" r="15" fill="#1b2431"/></svg>
               </div>
 
               <div id="fault-label-overlay" style="
                   display: none;
                   position: absolute;
-                  bottom: 10px;
+                  bottom: 12px;
                   left: 50%;
                   transform: translateX(-50%);
-                  background: rgba(239, 35, 60, 0.9);
+                  background: rgba(247, 37, 133, 0.88);
                   color: #fff;
-                  font-weight: bold;
+                  font-weight: 600;
                   font-size: 0.7rem;
-                  letter-spacing: 2px;
-                  padding: 4px 10px;
-                  border-radius: 3px;
+                  letter-spacing: 1.5px;
+                  padding: 5px 12px;
+                  border-radius: 20px;
                   white-space: nowrap;
                   pointer-events: none;
-                  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+                  box-shadow: 0 4px 14px rgba(247,37,133,0.4);
+                  text-transform: uppercase;
                 "></div>
 
               <span
@@ -115,34 +92,33 @@
                   position: absolute;
                   top: 12px;
                   right: 12px;
-                  padding: 6px 12px;
+                  padding: 5px 12px;
                   border-radius: 20px;
-                  font-weight: bold;
-                  font-size: 0.8rem;
-                  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+                  font-weight: 600;
+                  font-size: 0.75rem;
+                  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
                 "
-                >SYSTEM BOOT</span
+                >Booting…</span
               >
             </div>
-
           </div>
         </div>
 
         <div class="column right-stack">
           <div class="card">
-            <h2>Telemetry & System Metrics</h2>
+            <h2>Live Readings</h2>
             <div id="gauges-container"></div>
           </div>
 
           <div id="feedback-panel" class="card" style="display: none">
-            <h2>⚡ Last Action Feedback</h2>
+            <h2>Feedback</h2>
             <p id="feedback-text"></p>
           </div>
         </div>
       </div>
 
       <footer class="action-zone">
-        <h2>Select Your Tactical Action</h2>
+        <h2>What would you do?</h2>
         <div id="actions-container" class="actions-grid"></div>
       </footer>
     </div>

@@ -1,17 +1,18 @@
 :root {
-  --bg-main: #0c0f12;
-  --bg-card: #151a22;
-  --bg-input: #1a2332;
-  --accent-amber: #ffb703;
-  --accent-blue: #00b4d8;
-  --status-critical: #ef233c;
-  --status-optimal: #38b000;
+  --bg-main: #111318;
+  --bg-card: #1a1d27;
+  --bg-input: #1e2235;
+  --accent-amber: #f4a261;
+  --accent-blue: #4cc9f0;
+  --accent-purple: #7c3aed;
+  --status-critical: #f72585;
+  --status-optimal: #4ade80;
   --text-main: #e2e8f0;
-  --text-muted: #94a3b8;
-  --border-glow: rgba(36, 52, 77, 0.5); /* OPTIMIZED: Softer translucent border base */
+  --text-muted: #8892a4;
+  --border-soft: rgba(255, 255, 255, 0.07);
+  --border-glow: rgba(76, 201, 240, 0.15);
 }
 
-/* Force border-box sizing across all elements to lock exact layout math in place */
 *, *:before, *:after {
   box-sizing: border-box !important;
 }
@@ -20,7 +21,6 @@ body {
   margin: 0;
   padding: 0;
   background-color: var(--bg-main);
-  /* UPGRADED: Swapped legacy monospace look for a high-end, clean dashboard font stack */
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
@@ -28,99 +28,139 @@ body {
 
 .hidden { display: none !important; }
 
-/* Setup Intake Window */
+/* ── Setup screen ── */
 #setup-screen {
-  max-width: 650px;
-  margin: 10% auto;
-  padding: 2.5rem;
+  max-width: 620px;
+  margin: 8% auto;
+  padding: 2.8rem;
   background: var(--bg-card);
-  border: 1px solid rgba(0, 180, 216, 0.2); /* OPTIMIZED: Elegant, softer glowing border */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 180, 216, 0.08);
-  border-radius: 16px; /* UPGRADED: Smooth modern card rounding */
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(76, 201, 240, 0.05);
+  border-radius: 20px;
 }
 
-h2, h3 {
-  color: var(--accent-amber);
-  text-transform: uppercase;
-  letter-spacing: 1.5px; /* OPTIMIZED: Cleaner modern text spacing */
-  margin-top: 0;
-  margin-bottom: 8px;
-  font-size: 0.85rem;
+#setup-screen h1 {
+  font-size: 2rem;
   font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 6px 0;
+  line-height: 1.2;
+}
+
+#setup-screen p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin: 0 0 24px 0;
+  line-height: 1.6;
 }
 
 textarea {
   width: 100%;
   height: 160px;
   background: var(--bg-input);
-  border: 1px solid var(--border-glow);
-  color: #fff;
-  padding: 14px;
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  padding: 14px 16px;
   font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
   resize: vertical;
-  border-radius: 10px; /* UPGRADED: Softened input edges */
+  border-radius: 12px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
+textarea::placeholder { color: var(--text-muted); }
 textarea:focus {
   border-color: var(--accent-blue);
-  box-shadow: 0 0 0 2px rgba(0, 180, 216, 0.15);
+  box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.12);
 }
 
 button.primary-btn {
   background: var(--accent-blue);
-  color: #000;
+  color: #0d0f1a;
   font-weight: 700;
+  font-size: 1rem;
   border: none;
-  padding: 14px 24px;
+  padding: 15px 24px;
   cursor: pointer;
   width: 100%;
-  margin-top: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  margin-top: 14px;
+  letter-spacing: 0.3px;
   transition: all 0.2s ease;
-  border-radius: 10px; /* UPGRADED: Clean, non-boxy button shape */
+  border-radius: 12px;
 }
-button.primary-btn:hover { 
+button.primary-btn:hover {
   background: var(--accent-amber);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(255, 183, 3, 0.2);
+  box-shadow: 0 6px 20px rgba(244, 162, 97, 0.3);
 }
 
-/* INTEGRATED: Main Field Console Workspace Rules */
+/* ── Dashboard shell ── */
 #dashboard-screen {
   display: flex;
   flex-direction: column;
-  height: 100vh; 
+  height: 100vh;
   background-color: var(--bg-main);
-  overflow: hidden; 
+  overflow: hidden;
 }
 
-header {
+#setup-screen header {
+  margin-bottom: 20px;
+}
+
+.dashboard-header {
   background: var(--bg-card);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* OPTIMIZED: Clean separator line */
-  padding: 12px 24px;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 14px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-shrink: 0; 
+  flex-shrink: 0;
 }
 
+.dashboard-header h1 {
+  margin: 0 0 2px 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+#phase-title {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Status pill */
 .beacon-indicator {
-  padding: 6px 14px;
-  background: rgba(56, 176, 0, 0.1);
+  padding: 6px 16px;
+  background: rgba(74, 222, 128, 0.08);
   border: 1px solid var(--status-optimal);
   color: var(--status-optimal);
-  font-weight: 700;
-  text-transform: uppercase;
-  border-radius: 30px; /* UPGRADED: Sleek modern pill-shaped indicator badge */
-  font-size: 0.8rem;
-  letter-spacing: 0.5px;
-  animation: pulse 2s infinite;
+  font-weight: 600;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  letter-spacing: 0.3px;
+  animation: pulse 2.5s infinite;
 }
 
-/* Grid layout spans both dashboard columns */
+.reset-btn-styled {
+  background: none;
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  padding: 7px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  transition: all 0.18s ease;
+}
+.reset-btn-styled:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* ── Main grid ── */
 .grid-layout {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -130,24 +170,35 @@ header {
   overflow: hidden;
 }
 
-/* Card panels - Kept layout mechanics, refined visuals */
+/* ── Cards ── */
 .card {
   background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.04); /* OPTIMIZED: Subtly layered border */
-  padding: 16px;
+  border: 1px solid var(--border-soft);
+  padding: 18px;
   overflow-y: auto;
-  border-radius: 14px; /* UPGRADED: Smooth container edges */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
 }
 
-/* Screen Panels */
+.card h2 {
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0 0 12px 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
 .panel {
   background: var(--bg-card);
   margin: 12px;
   padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-soft);
   overflow-y: auto;
-  border-radius: 14px; /* UPGRADED: Consistently rounded screen frames */
+  border-radius: 16px;
 }
 
 .left-stack, .right-stack {
@@ -161,13 +212,20 @@ header {
 #narrative-panel { flex: 1; }
 #equipment-panel { flex: 1.5; }
 
-/* Visual Telemetry Rack Components */
+#narrative-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  margin: 0;
+}
+
+/* ── Telemetry gauges ── */
 .gauge-item {
-  background: rgba(255, 255, 255, 0.015); /* OPTIMIZED: Softer embedded panel background */
+  background: rgba(255, 255, 255, 0.02);
   padding: 10px 14px;
   margin-bottom: 8px;
   border-left: 3px solid var(--accent-blue);
-  border-radius: 0 10px 10px 0; /* UPGRADED: Rounded trailing edges */
+  border-radius: 0 10px 10px 0;
 }
 .gauge-header {
   display: flex;
@@ -177,16 +235,16 @@ header {
   font-size: 0.82rem;
 }
 .progress-bar-bg {
-  background: #090d14; /* OPTIMIZED: Deep, premium color bar track */
-  height: 8px; /* Slightly thicker track for easier viewing */
-  border-radius: 100px; /* UPGRADED: Completely rounded pill-track */
+  background: rgba(255,255,255,0.06);
+  height: 7px;
+  border-radius: 100px;
   overflow: hidden;
 }
-.progress-bar-fill { 
-  height: 100%; 
-  width: 0%; 
-  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
-  border-radius: 100px; /* UPGRADED: Rounded bar filler heads */
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 100px;
 }
 .progress-bar-fill.optimal { background: var(--status-optimal); }
 .progress-bar-fill.warning { background: var(--accent-amber); }
@@ -195,46 +253,71 @@ header {
   animation: flash 0.5s infinite alternate;
 }
 
-/* Control Room Base Actions Row */
-footer {
+/* ── Feedback panel ── */
+#feedback-panel {
+  border-left: 3px solid var(--accent-amber);
+}
+#feedback-text {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin: 0;
+  color: var(--text-main);
+}
+
+/* ── Footer action zone ── */
+footer.action-zone {
   background: var(--bg-card);
-  border-top: 1px solid rgba(255, 255, 255, 0.05); /* OPTIMIZED: Subtle divider */
-  padding: 14px 16px;
+  border-top: 1px solid var(--border-soft);
+  padding: 14px 18px;
   flex-shrink: 0;
 }
+
+footer.action-zone h2 {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+  opacity: 0.6;
+}
+
 #actions-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 10px;
 }
+
 .action-btn {
-  background: #1b2431;
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-main);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  padding: 16px;
+  border: 1px solid var(--border-soft);
+  padding: 14px 18px;
   text-align: left;
   font-family: inherit;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.2s ease;
-  border-radius: 10px; /* UPGRADED: Clean rounded touch targets */
-  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  transition: all 0.18s ease;
+  border-radius: 12px;
   font-weight: 500;
+  line-height: 1.4;
 }
 .action-btn:hover:not(:disabled) {
-  border-color: var(--accent-amber);
-  background: #222d3d;
-  color: var(--accent-amber);
+  border-color: var(--accent-blue);
+  background: rgba(76, 201, 240, 0.06);
+  color: var(--text-main);
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  box-shadow: 0 4px 16px rgba(76, 201, 240, 0.1);
 }
-.action-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.action-btn:disabled { opacity: 0.25; cursor: not-allowed; }
 
+/* ── Animations ── */
 @keyframes pulse {
-  0% { opacity: 0.7; }
-  50% { opacity: 1; filter: brightness(1.2); }
+  0%   { opacity: 0.7; }
+  50%  { opacity: 1; filter: brightness(1.15); }
   100% { opacity: 0.7; }
 }
 @keyframes flash {
   from { opacity: 0.6; }
-  to { opacity: 1; filter: brightness(1.2); }
+  to   { opacity: 1; filter: brightness(1.2); }
 }
