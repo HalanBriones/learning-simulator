@@ -2,11 +2,11 @@
   --bg-main: #111318;
   --bg-card: #1a1d27;
   --bg-input: #1e2235;
-  --accent-amber: #f4a261;
+  --accent-amber: #ffb703;
   --accent-blue: #4cc9f0;
   --accent-purple: #7c3aed;
-  --status-critical: #f72585;
-  --status-optimal: #4ade80;
+  --status-critical: #ef233c;
+  --status-optimal: #38b000;
   --text-main: #e2e8f0;
   --text-muted: #8892a4;
   --border-soft: rgba(255, 255, 255, 0.07);
@@ -213,10 +213,14 @@ button.primary-btn:hover {
 #equipment-panel { flex: 1.5; }
 
 #narrative-text {
-  font-size: 0.95rem;
-  line-height: 1.7;
+  font-size: 0.82rem;
+  line-height: 1.65;
   color: var(--text-main);
   margin: 0;
+}
+
+#narrative-text strong {
+  font-size: 0.82rem;
 }
 
 /* ── Telemetry gauges ── */

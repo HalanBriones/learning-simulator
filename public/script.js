@@ -529,10 +529,11 @@ function updateDashboard(data) {
   if (data.simulation_ended) {
     actionsContainer.innerHTML = `<div style="grid-column: span 2; text-align:center; color: var(--accent-amber); font-weight:600; font-size:1.1rem; padding: 12px 0;">✅ Simulation complete — great work!</div>`;
   } else {
-    data.action_options.forEach((option) => {
+    const labels = ["A", "B", "C", "D"];
+    data.action_options.forEach((option, i) => {
       const btn = document.createElement("button");
       btn.className = "action-btn";
-      btn.innerText = option.text;
+      btn.innerHTML = `<span style="font-weight:700;color:var(--accent-blue);margin-right:8px;">${labels[i] || i + 1}.</span>${option.text}`;
       btn.onclick = () => submitAction(option.text);
       actionsContainer.appendChild(btn);
     });
