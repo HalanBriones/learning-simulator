@@ -450,8 +450,14 @@ const CATEGORY_ALIASES = {
 function updateDashboard(data) {
   document.getElementById("phase-title").innerText =
     `ZONE: ${data.current_phase}`;
-  document.getElementById("narrative-text").innerText =
-    data.narrative.situation;
+  const narrativeMeta = [
+    data.equipment_name ? `<strong>Component:</strong> ${data.equipment_name}` : "",
+    data.equipment_reading ? `<strong>State:</strong> ${data.equipment_reading}` : "",
+  ].filter(Boolean).join(" &nbsp;|&nbsp; ");
+
+  document.getElementById("narrative-text").innerHTML =
+    (narrativeMeta ? `<div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;letter-spacing:0.5px;">${narrativeMeta}</div>` : "") +
+    (data.narrative.situation || "");
 
   const feedbackPanel = document.getElementById("feedback-panel");
   const feedbackText = document.getElementById("feedback-text");
@@ -590,12 +596,4 @@ function updateDashboard(data) {
     }
   }
 
-  // Equipment specs row
-  const specsContainer = document.getElementById("equipment-specs");
-  if (specsContainer) {
-    specsContainer.innerHTML = `
-      <div style="margin-bottom: 6px;"><strong>Component Model:</strong> ${data.equipment_name || "Generic"}</div>
-      <div><strong>Active Terminal State:</strong> ${data.equipment_reading || "No readings available"}</div>
-    `;
-  }
 }
